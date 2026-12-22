@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://timesink-self.vercel.app/sitemap.xml
