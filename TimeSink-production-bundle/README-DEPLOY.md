@@ -35,3 +35,38 @@
 - HTML document structure checked for one doctype and one root `<html>` element.
 
 This is a static pre-deployment cleanup, not a substitute for live browser/device testing, accessibility review, security-header configuration, or final domain-specific SEO setup.
+
+
+## Firebase setup required before enabling account sync
+1. In Firebase Authentication, enable Email/Password and Google providers.
+2. Add the deployed website hostname (for example `timesink-self.vercel.app`) under Authentication > Settings > Authorized domains.
+3. Create Cloud Firestore in production mode.
+4. Publish the `firestore.rules` file supplied with this update.
+5. Test signup, login, Google popup, password reset, guest use, and progress restore on a second browser profile before public release.
+
+The app keeps guest progress in local storage. On first login, if cloud progress already exists, the user is asked whether to load cloud progress or upload the current browser progress. If no cloud profile exists, the current browser progress is uploaded to the new account.
+
+
+## Firebase accounts and profile separation
+- Guest progress continues to use the legacy `ts_` browser-storage keys.
+- Signed-in local cache is isolated by Firebase UID using `ts_user_<uid>_` keys.
+- Logging out switches the UI and active storage back to the guest profile; account progress remains in Firestore and the account-specific local cache.
+- The Dashboard tab shows the signed-in user's account progress or a guest sign-in prompt.
+- Publish the included `firestore.rules` before testing cloud sync. Do not use open read/write rules.
+- Test account switching in a fresh browser profile before production deployment.
+
+## Feature update
+- Infinite Clicker now has Stop/Resume Auto controls. Stopping pauses passive coin generation; manual clicks remain available.
+- Reset Clicker resets the coin balance, clicker upgrades, and click count after confirmation.
+- Shop now includes 10 purchasable themes: Midnight, Ocean, Forest, Sunset, Mono, Lavender, Crimson, Arctic, Aurora, and Golden Hour.
+- The signed-in dashboard includes a Donate for Wellbeing panel with UPI ID `rajakashyap01@ptyes`; the QR image area is intentionally blank for now.
+
+
+## Media Tools update
+- Added a separate Tools category with image-to-PDF, MP4-to-MP3, and direct MP4 URL download utilities.
+- Image-to-PDF and MP4-to-MP3 process user-selected files locally in the browser. MP4 URL conversion and direct downloads require a public direct media URL whose host permits CORS.
+- YouTube, Instagram and Facebook page URLs are not supported as downloader sources. Use the platforms' official download/export options for content you own or are authorized to save. No DRM, login, or platform restriction bypass is provided.
+- Reset Clicker now clears clicker upgrades and click statistics while preserving the shared TimeSink coin wallet and purchased themes.
+- The media conversion libraries (jsPDF and lamejs) are loaded from public CDNs, so an internet connection is required for these tools.
+
+- MP4-to-MP3 and direct MP4 URL downloads now enforce a 2 GB limit (via `MAX_MEDIA_BYTES` and streamed `Content-Length`/byte-counter checks). Very large files processed entirely in browser RAM may still be limited by device memory.

@@ -65,6 +65,11 @@ body.theme-ocean{background:#001a2e}
 body.theme-forest{background:#0a1a0a}
 body.theme-sunset{background:#1a0a14}
 body.theme-mono{background:#111}
+body.theme-lavender{background:#170f2e}
+body.theme-crimson{background:#290b16}
+body.theme-arctic{background:#09202b}
+body.theme-aurora{background:#071f20}
+body.theme-gold{background:#241a08}
 
 /* Reduced motion support */
 @media (prefers-reduced-motion: reduce){
@@ -459,6 +464,32 @@ footer a:hover{text-decoration:underline}
   header,.categories,.tabs,.controls,footer{display:none!important}
   body{background:white;color:black}
 }
+
+/* TimeSink account controls */
+#accountButton{white-space:nowrap;font-size:12px}
+#accountModal{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:18px}
+#accountModal .modal-content{position:relative;background:#171727;color:#fff;border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:24px;width:min(100%,440px);box-shadow:0 20px 70px rgba(0,0,0,.5)}
+#accountModal .modal-close{position:absolute;right:12px;top:12px;background:transparent;color:inherit;border:0;font-size:20px;cursor:pointer}
+#accountModal input{box-sizing:border-box;background:#0e0e19;color:#fff;border:1px solid #45455b;border-radius:9px;padding:11px}
+#accountModal .btn{cursor:pointer}
+#dashboardPanel{display:grid;gap:16px}
+#dashboardWelcome{padding:22px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:linear-gradient(135deg,rgba(124,92,255,.18),rgba(35,190,170,.08))}
+#dashboardStats{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px}
+#dashboardStats .stat-card{min-width:0}
+#dashboardActions{display:flex;flex-wrap:wrap;gap:10px}
+.dashboard-note{font-size:13px;color:var(--muted,#aaa)}
+\n
+/* ============ MEDIA TOOLS ============ */
+.media-tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:18px;align-items:start}
+.media-tool-card{background:linear-gradient(145deg,#17172a,#202039);border:1px solid #30304a;border-radius:14px;padding:18px;min-width:0}
+.media-tool-card h3{font-size:17px;margin-bottom:8px}
+.media-tool-card p{font-size:13px;color:#aaa;margin-bottom:12px}
+.media-tool-card input[type=file],.media-tool-card input[type=url]{display:block;width:100%;margin:10px 0;padding:10px;background:#10101d;border:1px solid #383850;border-radius:8px;color:#eee;font:inherit;font-size:13px}
+.media-tool-card label{font-size:12px;color:#bbb}
+.media-tool-card .btn{margin-top:8px}
+.media-tool-status{min-height:22px;margin-top:10px;font-size:12px;color:#a5e5bf;overflow-wrap:anywhere}
+.media-tool-note{margin-top:14px!important;padding-top:10px;border-top:1px solid #35354a;font-size:11px!important;color:#c5b9a8!important}
+
 </style>
 </head>
 <body class="theme-midnight">
@@ -478,6 +509,7 @@ footer a:hover{text-decoration:underline}
       <div class="stat-pill" title="Experience points">💎 <span class="val" id="xp">0</span></div>
       <div class="stat-pill coins" title="Coins">💰 <span class="val" id="coins">0</span></div>
       <div class="stat-pill" title="Time on site">⏱ <span class="val" id="timeSpent">00:00</span></div>
+      <button class="btn" id="accountButton" onclick="openAccountModal()" title="Account" aria-label="Account">👤 Sign in</button>
       <button class="btn" onclick="openShareModal()" title="Share" aria-label="Share">📤</button>
     </div>
   </div>
@@ -495,10 +527,13 @@ footer a:hover{text-decoration:underline}
   <div class="cat-pill" data-cat="toys" tabindex="0" role="tab">🎪 Toys</div>
   <div class="cat-pill" data-cat="chill" tabindex="0" role="tab">🧘 Chill</div>
   <div class="cat-pill" data-cat="progress" tabindex="0" role="tab">🏆 Progress</div>
+  <div class="cat-pill" data-cat="tools" tabindex="0" role="tab">🧰 Tools</div>
 </nav>
 
 <nav class="tabs" id="tabs" role="tablist" aria-label="Activities">
   <div class="tab active" data-tab="home" data-cat="progress" tabindex="0" role="tab">🏠 Home</div>
+  <div class="tab" data-tab="mediaTools" data-cat="tools" tabindex="0" role="tab">🧰 Media Tools</div>
+  <div class="tab" data-tab="dashboard" data-cat="progress" tabindex="0" role="tab">👤 Dashboard</div>
   <div class="tab" data-tab="daily" data-cat="progress" tabindex="0" role="tab">🎁 Daily</div>
   <div class="tab" data-tab="achievements" data-cat="progress" tabindex="0" role="tab">🏆 Trophies</div>
   <div class="tab" data-tab="shop" data-cat="progress" tabindex="0" role="tab">🛍️ Shop</div>
@@ -527,6 +562,38 @@ footer a:hover{text-decoration:underline}
 </nav>
 
 <main id="mainContent">
+  <!-- MEDIA TOOLS -->
+  <div class="panel" id="mediaTools" role="tabpanel">
+    <h2>🧰 Media Tools</h2>
+    <p class="subtitle">Convert your own files directly in your browser. Files are processed locally and are not uploaded to TimeSink.</p>
+    <div class="media-tools-grid">
+      <section class="media-tool-card">
+        <h3>🖼️ Images to PDF</h3>
+        <p>Select one or more JPG, PNG or WEBP images and combine them into a single PDF.</p>
+        <input id="imagePdfInput" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+        <button class="btn primary" id="imagePdfButton" onclick="convertImagesToPdf()">Convert images to PDF</button>
+        <div class="media-tool-status" id="imagePdfStatus" aria-live="polite"></div>
+      </section>
+      <section class="media-tool-card">
+        <h3>🎵 MP4 to MP3</h3>
+        <p>Extract audio from a video file (up to 2 GB), or paste a direct MP4 file URL that allows browser access (CORS).</p>
+        <input id="mp4FileInput" type="file" accept="video/mp4,video/*">
+        <label for="mp4UrlInput">Or direct MP4 URL</label>
+        <input id="mp4UrlInput" type="url" placeholder="https://example.com/video.mp4">
+        <button class="btn primary" id="mp3Button" onclick="convertMp4ToMp3()">Convert to MP3</button>
+        <div class="media-tool-status" id="mp3Status" aria-live="polite"></div>
+      </section>
+      <section class="media-tool-card">
+        <h3>⬇️ Video Link Downloader</h3>
+        <p>Download a direct MP4 file URL (up to 2 GB) when the host permits cross-origin access. Social-media page links are not direct video files.</p>
+        <input id="videoDownloadUrl" type="url" placeholder="Paste a direct .mp4 file URL">
+        <button class="btn primary" id="videoDownloadButton" onclick="downloadDirectVideo()">Download video</button>
+        <div class="media-tool-status" id="videoDownloadStatus" aria-live="polite"></div>
+        <p class="media-tool-note">YouTube, Instagram and Facebook page URLs are not supported as download sources here. Use each platform's official download/export feature for content you own or are authorized to save. TimeSink does not bypass logins, DRM or platform restrictions.</p>
+      </section>
+    </div>
+  </div>
+
   <!-- HOME -->
   <div class="panel active" id="home" role="tabpanel">
     <div class="welcome">
@@ -544,6 +611,52 @@ footer a:hover{text-decoration:underline}
         <button class="btn primary" onclick="switchTab('game2048')">🎮 Play 2048</button>
         <button class="btn" onclick="switchTab('snake')">🐍 Play Snake</button>
         <button class="btn" onclick="switchTab('typing')">⌨️ Typing Test</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PERSONAL DASHBOARD -->
+  <div class="panel" id="dashboard" role="tabpanel">
+    <div id="dashboardPanel">
+      <div id="dashboardWelcome">
+        <h2 id="dashboardTitle">👤 Your TimeSink Dashboard</h2>
+        <p id="dashboardIdentity" class="dashboard-note">Sign in to view your personal cloud dashboard. Guest progress remains in this browser.</p>
+      </div>
+      <div id="dashboardGuest" class="stat-card">
+        <h3>Keep your progress safe ☁️</h3>
+        <p class="dashboard-note">Create an account or sign in to sync your XP, coins, levels, streaks and achievements across devices.</p>
+        <div id="dashboardActions"><button class="btn primary" onclick="openAccountModal()">Sign in / Create account</button></div>
+      </div>
+      <div id="dashboardSignedIn" style="display:none">
+        <div id="dashboardStats" class="stats-grid">
+          <div class="stat-card"><div class="num" id="dashLevel">1</div><div class="label">Level</div></div>
+          <div class="stat-card"><div class="num" id="dashXp">0</div><div class="label">Current XP</div></div>
+          <div class="stat-card"><div class="num" id="dashTotalXp">0</div><div class="label">Total XP</div></div>
+          <div class="stat-card"><div class="num" id="dashCoins">0</div><div class="label">Coins</div></div>
+          <div class="stat-card"><div class="num" id="dashStreak">1</div><div class="label">Day streak 🔥</div></div>
+          <div class="stat-card"><div class="num" id="dashGames">0</div><div class="label">Games played</div></div>
+          <div class="stat-card"><div class="num" id="dashAchievements">0</div><div class="label">Achievements</div></div>
+          <div class="stat-card"><div class="num" id="dashVisits">1</div><div class="label">Visits</div></div>
+        </div>
+        <div class="stat-card">
+          <h3>Account & sync</h3>
+          <p id="dashboardSyncStatus" class="dashboard-note">Your progress is linked to your account.</p>
+          <div id="dashboardAccountActions">
+            <button class="btn" onclick="switchTab('home')">Continue exploring</button>
+            <button class="btn danger" onclick="timeSinkSignOut()">Sign out</button>
+          </div>
+        </div>
+        <div class="stat-card donation-card" style="margin-top:16px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+          <div style="flex:1;min-width:190px">
+            <h3>❤️ Donate for Wellbeing</h3>
+            <p class="dashboard-note">Support wellbeing initiatives. Every contribution is voluntary.</p>
+            <p style="margin-top:10px"><strong>UPI ID:</strong> <span id="donationUpi">rajakashyap01@ptyes</span></p>
+            <button class="btn primary" style="margin-top:10px" onclick="copyDonationUpi()">📋 Copy UPI ID</button>
+          </div>
+          <div aria-label="Donation QR code placeholder" style="width:116px;height:116px;flex:0 0 116px;border:1px dashed rgba(255,255,255,.35);border-radius:12px;display:flex;align-items:center;justify-content:center;color:#888;font-size:12px;text-align:center;padding:10px">
+            QR image<br>coming soon
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -675,6 +788,11 @@ footer a:hover{text-decoration:underline}
       <div class="clicker-score" id="clickerScore">0</div>
       <div class="clicker-per-sec" id="clickerPerSec">0 coins/sec</div>
       <button class="clicker-btn" onclick="clickCoin(event)" aria-label="Click to earn coins">💎</button>
+      <div class="controls" style="justify-content:center;margin:14px 0;gap:10px">
+        <button class="btn primary" id="clickerAutoToggle" onclick="toggleClickerAuto()">⏸️ Stop Auto</button>
+        <button class="btn danger" onclick="resetClicker()">↻ Reset Clicker</button>
+      </div>
+      <p id="clickerAutoStatus" class="subtitle" aria-live="polite">Automatic earning is running.</p>
       <div class="upgrades" id="upgrades"></div>
     </div>
   </div>
@@ -896,9 +1014,45 @@ footer a:hover{text-decoration:underline}
     <a href="#" onclick="switchTab('stats');return false">Stats</a> · 
     <a href="#" onclick="if(confirm('Reset progress?')){Object.keys(localStorage).filter(k => k.startsWith('ts_')).forEach(k => localStorage.removeItem(k));location.reload()}">Reset</a>
   </p>
-  <p style="margin-top:8px;font-size:11px">Your data stays in your browser. Nothing is sent to servers.</p>
+  <p style="margin-top:8px;font-size:11px">Guest progress stays in your browser. Signed-in progress syncs to your TimeSink account.</p>
 </footer>
 
+
+<!-- Firebase compat SDKs: loaded before the TimeSink application script -->
+
+<!-- TimeSink account dialog -->
+<div id="accountModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="accountTitle" style="display:none">
+  <div class="modal-content" style="max-width:440px">
+    <button class="modal-close" onclick="closeAccountModal()" aria-label="Close">✕</button>
+    <h2 id="accountTitle">⏳ Your TimeSink account</h2>
+    <p id="accountStatus" style="color:var(--muted,#aaa);margin:8px 0 16px">Continue as a guest, or sign in to sync your progress.</p>
+    <div id="accountSignedOut">
+      <label for="accountName">Name (for new accounts)</label>
+      <input id="accountName" type="text" autocomplete="name" maxlength="60" placeholder="Your name" style="width:100%;margin:6px 0 12px">
+      <label for="accountEmail">Email</label>
+      <input id="accountEmail" type="email" autocomplete="email" placeholder="you@example.com" style="width:100%;margin:6px 0 12px">
+      <label for="accountPassword">Password</label>
+      <input id="accountPassword" type="password" autocomplete="current-password" minlength="6" placeholder="At least 6 characters" style="width:100%;margin:6px 0 14px">
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn primary" onclick="timeSinkSignIn()">Log in</button>
+        <button class="btn" onclick="timeSinkSignUp()">Create account</button>
+        <button class="btn" onclick="timeSinkGoogleSignIn()">Continue with Google</button>
+      </div>
+      <button class="btn" style="margin-top:10px" onclick="timeSinkResetPassword()">Forgot password?</button>
+    </div>
+    <div id="accountSignedIn" style="display:none">
+      <p id="accountUserEmail"></p>
+      <p style="font-size:13px;color:var(--muted,#aaa)">Your progress is linked to this account and can sync across devices.</p>
+      <button class="btn" onclick="timeSinkSignOut()">Sign out</button>
+    </div>
+    <p id="accountMessage" role="status" aria-live="polite" style="margin-top:14px;font-size:13px"></p>
+  </div>
+</div>
+\n<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+\n<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js" defer></script>
 <script>
 /* ============ ERROR HANDLING ============ */
 window.addEventListener('error', e => {
@@ -910,10 +1064,13 @@ window.addEventListener('unhandledrejection', e => {
 });
 
 /* ============ STORAGE ============ */
+// Guest data keeps the original ts_ keys for backwards compatibility.
+// Signed-in profiles use a UID-specific namespace so logout never exposes account data to guests.
+let tsStoragePrefix = 'ts_';
 const LS = {
   get: (k, d) => {
     try {
-      const v = localStorage.getItem('ts_' + k);
+      const v = localStorage.getItem(tsStoragePrefix + k);
       return v === null ? d : JSON.parse(v);
     } catch (e) {
       console.warn('Storage read error:', e);
@@ -922,12 +1079,12 @@ const LS = {
   },
   set: (k, v) => {
     try {
-      localStorage.setItem('ts_' + k, JSON.stringify(v));
+      localStorage.setItem(tsStoragePrefix + k, JSON.stringify(v));
       return true;
     } catch (e) {
       console.warn('Storage write error:', e);
       if (e.name === 'QuotaExceededError') {
-        showToast('⚠️ Storage Full', 'Please clear some browser data');
+        try { showToast('⚠️ Storage Full', 'Please clear some browser data'); } catch {}
       }
       return false;
     }
@@ -983,6 +1140,7 @@ function save() {
   clearTimeout(saveTimeout);
   saveTimeout = setTimeout(() => {
     ['games','xp','totalXp','level','best2048','bestSnake','bestWpm','bestReact','bestAim','bestMath','bestFlappy','bestTrivia','coins','upgrades','achievements','ownedThemes','currentTheme','savedPalettes','pomoCompleted','totalClicks','totalDrawTime','timeOnSite','lastClaim','cycleDay'].forEach(k => LS.set(k, state[k]));
+    tsQueueCloudSave();
   }, 300);
 }
 
@@ -1023,6 +1181,7 @@ function updateHeader() {
   document.getElementById('xpText').textContent = `${state.xp} / ${needed} XP`;
   const shopBal = document.getElementById('shopBalance');
   if (shopBal) shopBal.textContent = Math.floor(state.coins).toLocaleString();
+  if (typeof tsRenderDashboard === 'function') tsRenderDashboard();
 }
 
 /* ============ TIMER ============ */
@@ -1992,17 +2151,50 @@ function clickCoin(e) {
   checkAchievements();
 }
 
+let clickerAutoRunning = true;
 function updateClicker() {
   document.getElementById('clickerScore').textContent = Math.floor(state.coins).toLocaleString();
-  document.getElementById('clickerPerSec').textContent = getAutoRate().toLocaleString() + ' coins/sec';
+  document.getElementById('clickerPerSec').textContent = (clickerAutoRunning ? getAutoRate() : 0).toLocaleString() + ' coins/sec';
+  const toggle = document.getElementById('clickerAutoToggle');
+  const status = document.getElementById('clickerAutoStatus');
+  if (toggle) toggle.textContent = clickerAutoRunning ? '⏸️ Stop Auto' : '▶️ Resume Auto';
+  if (status) status.textContent = clickerAutoRunning ? 'Automatic earning is running.' : 'Automatic earning is stopped. Manual clicks still work.';
   renderUpgrades();
 }
 
+function toggleClickerAuto() {
+  clickerAutoRunning = !clickerAutoRunning;
+  updateClicker();
+  showToast(clickerAutoRunning ? '▶️ Auto earning resumed' : '⏸️ Auto earning stopped', clickerAutoRunning ? 'Passive coins are active.' : 'Passive coins are paused.');
+}
+
+function resetClicker() {
+  if (!confirm('Reset Clicker upgrades and click statistics? Your coin wallet and purchased shop themes will be preserved.')) return;
+  // Coins are the shared TimeSink wallet used by the Shop and rewards.
+  // Resetting the clicker must not erase coins earned elsewhere or shop purchasing power.
+  state.upgrades = {};
+  state.totalClicks = 0;
+  clickerAutoRunning = true;
+  save();
+  updateClicker();
+  updateHeader();
+  renderShop();
+  showToast('Clicker reset', 'Clicker upgrades and click count reset. Your coin wallet is safe.');
+}
+
+let clickerSaveTicks = 0;
 setInterval(() => {
-  const rate = getAutoRate();
+  const rate = clickerAutoRunning ? getAutoRate() : 0;
   if (rate > 0) {
     state.coins += rate / 10;
     updateClicker();
+    clickerSaveTicks++;
+    // Persist once per second; avoid continuously postponing the debounced cloud save.
+    if (clickerSaveTicks >= 10) {
+      clickerSaveTicks = 0;
+      updateHeader();
+      save();
+    }
   }
 }, 100);
 
@@ -2869,7 +3061,12 @@ const SHOP_ITEMS = [
   {id:'ocean', name:'Ocean', desc:'Deep blue vibes', price:500, preview:'🌊', type:'theme'},
   {id:'forest', name:'Forest', desc:'Natural green tones', price:500, preview:'🌲', type:'theme'},
   {id:'sunset', name:'Sunset', desc:'Warm pink hues', price:750, preview:'🌅', type:'theme'},
-  {id:'mono', name:'Mono', desc:'Pure black & white', price:1000, preview:'⚫', type:'theme'}
+  {id:'mono', name:'Mono', desc:'Pure black & white', price:1000, preview:'⚫', type:'theme'},
+  {id:'lavender', name:'Lavender', desc:'Soft violet night', price:1250, preview:'💜', type:'theme'},
+  {id:'crimson', name:'Crimson', desc:'Bold red atmosphere', price:1500, preview:'❤️', type:'theme'},
+  {id:'arctic', name:'Arctic', desc:'Cool icy blue', price:1750, preview:'❄️', type:'theme'},
+  {id:'aurora', name:'Aurora', desc:'Northern lights green', price:2000, preview:'🌌', type:'theme'},
+  {id:'gold', name:'Golden Hour', desc:'Warm golden glow', price:2500, preview:'✨', type:'theme'}
 ];
 
 function renderShop() {
@@ -3081,8 +3278,8 @@ function importData(event) {
         if (Number.isFinite(imported[k]) && imported[k] >= 0) next[k] = Math.min(imported[k], 1e9);
       });
       if (Array.isArray(imported.achievements)) next.achievements = imported.achievements.filter(x => typeof x === 'string').slice(0, 100);
-      if (Array.isArray(imported.ownedThemes)) next.ownedThemes = imported.ownedThemes.filter(x => ['midnight','ocean','forest','sunset','mono'].includes(x));
-      if (['midnight','ocean','forest','sunset','mono'].includes(imported.currentTheme)) next.currentTheme = imported.currentTheme;
+      if (Array.isArray(imported.ownedThemes)) next.ownedThemes = imported.ownedThemes.filter(x => ['midnight','ocean','forest','sunset','mono','lavender','crimson','arctic','aurora','gold'].includes(x));
+      if (['midnight','ocean','forest','sunset','mono','lavender','crimson','arctic','aurora','gold'].includes(imported.currentTheme)) next.currentTheme = imported.currentTheme;
       if (imported.upgrades && typeof imported.upgrades === 'object' && !Array.isArray(imported.upgrades)) {
         next.upgrades = Object.fromEntries(Object.entries(imported.upgrades).filter(([k,v]) => /^[a-z0-9_-]{1,40}$/i.test(k) && Number.isInteger(v) && v >= 0 && v <= 10000));
       }
@@ -3097,6 +3294,429 @@ function importData(event) {
     }
   };
   reader.readAsText(file);
+}
+
+
+/* ============ FIREBASE AUTH + CLOUD PROGRESS ============ */
+const firebaseConfig = {
+  apiKey: "AIzaSyBweOHe5IKmy5sunU5ZOgV7RNE8JVmOs7E",
+  authDomain: "timesink-5b203.firebaseapp.com",
+  projectId: "timesink-5b203",
+  storageBucket: "timesink-5b203.firebasestorage.app",
+  messagingSenderId: "716294011675",
+  appId: "1:716294011675:web:900f6aeabdc53e050d31be"
+};
+let tsAuth = null, tsDb = null, tsCurrentUser = null, tsCloudReady = false;
+const TS_PROGRESS_KEYS = ['games','xp','totalXp','level','lastVisit','streak','lastClaim','cycleDay',
+  'best2048','bestSnake','bestWpm','bestReact','bestAim','bestMath','bestFlappy','bestTrivia','coins',
+  'upgrades','achievements','ownedThemes','currentTheme','savedPalettes','pomoCompleted','totalClicks',
+  'totalDrawTime','timeOnSite'];
+const TS_PROFILE_DEFAULTS = {
+  visits:1,games:0,xp:0,totalXp:0,level:1,lastVisit:0,streak:1,lastClaim:0,cycleDay:0,
+  best2048:0,bestSnake:0,bestWpm:0,bestReact:99999,bestAim:0,bestMath:0,bestFlappy:0,bestTrivia:0,
+  coins:0,upgrades:{},achievements:[],ownedThemes:['midnight'],currentTheme:'midnight',savedPalettes:[],
+  pomoCompleted:0,totalClicks:0,totalDrawTime:0,timeOnSite:0
+};
+let tsCloudSaveTimer = null;
+function tsPersistLocalProfile() {
+  ['visits', ...TS_PROGRESS_KEYS].forEach(k => { if (state[k] !== undefined) LS.set(k, state[k]); });
+}
+function tsLoadLocalProfile() {
+  ['visits', ...TS_PROGRESS_KEYS].forEach(k => { state[k] = LS.get(k, TS_PROFILE_DEFAULTS[k]); });
+  document.body.className='theme-'+(state.currentTheme || 'midnight');
+  updateHeader(); updateHomeStats(); renderAchievements(); renderStats(); tsRenderDashboard();
+}
+function tsRenderDashboard() {
+  const signedIn=!!tsCurrentUser;
+  const guest=document.getElementById('dashboardGuest');
+  const account=document.getElementById('dashboardSignedIn');
+  if(guest) guest.style.display=signedIn?'none':'block';
+  if(account) account.style.display=signedIn?'block':'none';
+  const title=document.getElementById('dashboardTitle');
+  if(title) title.textContent=signedIn ? `Welcome back, ${tsCurrentUser.displayName || tsCurrentUser.email || 'Champion'} 👋` : '👤 Your TimeSink Dashboard';
+  const identity=document.getElementById('dashboardIdentity');
+  if(identity) identity.textContent=signedIn ? (tsCurrentUser.email || 'Signed-in account') : 'You are using TimeSink as a guest. Guest progress stays in this browser.';
+  const values={dashLevel:state.level,dashXp:state.xp,dashTotalXp:state.totalXp,dashCoins:Math.floor(state.coins||0).toLocaleString(),dashStreak:state.streak,dashGames:state.games,dashAchievements:(state.achievements||[]).length,dashVisits:state.visits};
+  Object.entries(values).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.textContent=value;});
+  const sync=document.getElementById('dashboardSyncStatus');
+  if(sync) sync.textContent=tsCloudReady?'Cloud sync is active. Your account progress is saved to Firebase.':(signedIn?'Connecting to cloud sync…':'');
+}
+
+function copyDonationUpi() {
+  const upi = 'rajakashyap01@ptyes';
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(upi).then(() => showToast('UPI copied', upi)).catch(() => showToast('UPI ID', upi));
+  } else {
+    const field = document.createElement('textarea');
+    field.value = upi; document.body.appendChild(field); field.select();
+    try { document.execCommand('copy'); showToast('UPI copied', upi); }
+    catch (e) { showToast('UPI ID', upi); }
+    field.remove();
+  }
+}
+
+function openAccountModal() {
+  const modal = document.getElementById('accountModal');
+  if (modal) { modal.style.display = 'flex'; updateAccountUI(); }
+}
+function closeAccountModal() {
+  const modal = document.getElementById('accountModal');
+  if (modal) modal.style.display = 'none';
+}
+function accountMessage(message, isError=false) {
+  const el=document.getElementById('accountMessage');
+  if(el){el.textContent=message;el.style.color=isError?'#ff8b8b':'#8ee6a0';}
+}
+function updateAccountUI() {
+  const signedIn=!!tsCurrentUser;
+  const out=document.getElementById('accountSignedOut'), inside=document.getElementById('accountSignedIn');
+  if(out) out.style.display=signedIn?'none':'block';
+  if(inside) inside.style.display=signedIn?'block':'none';
+  const email=document.getElementById('accountUserEmail');
+  if(email) email.textContent=tsCurrentUser ? (tsCurrentUser.displayName || tsCurrentUser.email || 'Signed in') : '';
+  const button=document.getElementById('accountButton');
+  if(button) {
+    button.textContent=signedIn?'👤 Dashboard':'👤 Sign in';
+    button.onclick=signedIn?()=>switchTab('dashboard'):openAccountModal;
+  }
+  const status=document.getElementById('accountStatus');
+  if(status) status.textContent=signedIn?'Your TimeSink account is connected.':'Continue as a guest, or sign in to sync your progress.';
+  tsRenderDashboard();
+}
+function tsFriendlyError(error) {
+  const code=error && error.code;
+  const messages={
+    'auth/email-already-in-use':'This email already has an account. Please log in.',
+    'auth/invalid-email':'Please enter a valid email address.',
+    'auth/weak-password':'Use a password with at least 6 characters.',
+    'auth/user-not-found':'No account found for this email.',
+    'auth/wrong-password':'Incorrect email or password.',
+    'auth/invalid-credential':'Email or password is incorrect.',
+    'auth/popup-closed-by-user':'Google sign-in was cancelled.',
+    'auth/unauthorized-domain':'This website domain is not authorized in Firebase.'
+  };
+  return messages[code] || (error && error.message) || 'Something went wrong. Please try again.';
+}
+function tsProgressSnapshot() {
+  const result={};
+  TS_PROGRESS_KEYS.forEach(k=>{ if(state[k]!==undefined) result[k]=state[k]; });
+  return result;
+}
+function tsApplyProgress(progress) {
+  if(!progress || typeof progress!=='object') return;
+  TS_PROGRESS_KEYS.forEach(k=>{ if(Object.prototype.hasOwnProperty.call(progress,k)) state[k]=progress[k]; });
+  TS_PROGRESS_KEYS.forEach(k=>{ if(state[k]!==undefined) LS.set(k,state[k]); });
+  document.body.className='theme-'+state.currentTheme;
+  updateHeader(); updateHomeStats(); renderAchievements(); renderStats(); tsRenderDashboard();
+}
+async function tsSyncAfterLogin(user) {
+  tsCloudReady=false;
+  // Preserve the guest profile before switching to this account's private local namespace.
+  const guestProgress=tsProgressSnapshot();
+  tsPersistLocalProfile();
+  tsStoragePrefix='ts_user_'+user.uid+'_';
+  const ref=tsDb.collection('users').doc(user.uid);
+  const snap=await ref.get();
+  if(snap.exists && snap.data() && snap.data().progress) {
+    const useCloud=window.confirm('A saved TimeSink profile was found for this account.\n\nPress OK to load its cloud progress on this device.\nPress Cancel to keep this browser guest progress and upload it to your account.');
+    if(useCloud) {
+      tsApplyProgress(snap.data().progress);
+    } else {
+      tsApplyProgress(guestProgress);
+      await ref.set({progress:tsProgressSnapshot(),profile:{email:user.email||null,displayName:user.displayName||null},updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+    }
+  } else {
+    // A new account receives this browser's guest progress once; guest data remains separately stored.
+    tsApplyProgress(guestProgress);
+    await ref.set({progress:tsProgressSnapshot(),profile:{email:user.email||null,displayName:user.displayName||null},createdAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+  }
+  tsCloudReady=true;
+  accountMessage('Your progress is now synced to your account.');
+  updateAccountUI();
+  tsRenderDashboard();
+}
+function tsQueueCloudSave() {
+  if(!tsCurrentUser || !tsCloudReady || !tsDb) return;
+  clearTimeout(tsCloudSaveTimer);
+  tsCloudSaveTimer=setTimeout(async()=>{
+    try {
+      await tsDb.collection('users').doc(tsCurrentUser.uid).set({
+        progress:tsProgressSnapshot(),
+        profile:{email:tsCurrentUser.email||null,displayName:tsCurrentUser.displayName||null},
+        updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+      },{merge:true});
+    } catch(err) {
+      console.error('TimeSink cloud save failed:',err);
+      try { showToast('⚠️ Cloud sync issue','Your browser copy is still saved. Please check your connection.'); } catch {}
+    }
+  },1200);
+}
+async function timeSinkSignIn() {
+  try {
+    const email=document.getElementById('accountEmail').value.trim();
+    const password=document.getElementById('accountPassword').value;
+    if(!email||!password) return accountMessage('Enter your email and password.',true);
+    await tsAuth.signInWithEmailAndPassword(email,password);
+    accountMessage('Signed in. Loading your progress…');
+  } catch(err){accountMessage(tsFriendlyError(err),true);}
+}
+async function timeSinkSignUp() {
+  try {
+    const name=document.getElementById('accountName').value.trim();
+    const email=document.getElementById('accountEmail').value.trim();
+    const password=document.getElementById('accountPassword').value;
+    if(!email||!password) return accountMessage('Enter your email and password.',true);
+    if(password.length<6) return accountMessage('Password must be at least 6 characters.',true);
+    const credential=await tsAuth.createUserWithEmailAndPassword(email,password);
+    if(name) await credential.user.updateProfile({displayName:name});
+    accountMessage('Account created. Preparing your cloud profile…');
+  } catch(err){accountMessage(tsFriendlyError(err),true);}
+}
+async function timeSinkGoogleSignIn() {
+  try {
+    const provider=new firebase.auth.GoogleAuthProvider();
+    await tsAuth.signInWithPopup(provider);
+    accountMessage('Google sign-in successful. Loading your progress…');
+  } catch(err){accountMessage(tsFriendlyError(err),true);}
+}
+async function timeSinkResetPassword() {
+  try {
+    const email=document.getElementById('accountEmail').value.trim();
+    if(!email) return accountMessage('Enter your email first.',true);
+    await tsAuth.sendPasswordResetEmail(email);
+    accountMessage('Password reset email sent. Check your inbox.');
+  } catch(err){accountMessage(tsFriendlyError(err),true);}
+}
+async function timeSinkSignOut() {
+  try {
+    // Save the account's local cache before Firebase changes the auth state.
+    if(tsCurrentUser) tsPersistLocalProfile();
+    await tsAuth.signOut();
+    closeAccountModal();
+    switchTab('dashboard');
+  } catch(err){accountMessage(tsFriendlyError(err),true);}
+}
+function initTimeSinkFirebase() {
+  try {
+    if(!window.firebase) throw new Error('Firebase SDK did not load. Check your internet connection.');
+    if(!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+    tsAuth=firebase.auth(); tsDb=firebase.firestore();
+    tsAuth.onAuthStateChanged(async user=>{
+      if(user) {
+        tsCurrentUser=user;
+        tsCloudReady=false;
+        updateAccountUI();
+        try { await tsSyncAfterLogin(user); updateAccountUI(); }
+        catch(err) {
+          console.error('TimeSink account sync failed:',err);
+          accountMessage('Signed in, but cloud sync could not finish: '+tsFriendlyError(err),true);
+          const sync=document.getElementById('dashboardSyncStatus');
+          if(sync) sync.textContent='Cloud sync needs attention. Your account is signed in, but the latest cloud load/save did not finish.';
+        }
+      } else {
+        // On logout, switch back to the independent guest profile. Never leave account stats on screen.
+        if(tsCurrentUser) tsPersistLocalProfile();
+        tsCurrentUser=null;
+        tsCloudReady=false;
+        tsStoragePrefix='ts_';
+        tsLoadLocalProfile();
+        updateAccountUI();
+        const sync=document.getElementById('dashboardSyncStatus');
+        if(sync) sync.textContent='';
+      }
+    });
+  } catch(err) {
+    console.error('Firebase initialization failed:',err);
+    const status=document.getElementById('accountStatus');
+    if(status) status.textContent='Guest mode is available. Account services could not start: '+err.message;
+  }
+}
+
+
+/* ============ MEDIA TOOLS ============ */
+function setMediaStatus(id, message, isError=false) {
+  const el=document.getElementById(id);
+  if(el){el.textContent=message;el.style.color=isError?'#fca5a5':'#a5e5bf';}
+}
+function isSocialPlatformUrl(url) {
+  const host=url.hostname.toLowerCase().replace(/^www\./,'');
+  return ['youtube.com','youtu.be','instagram.com','facebook.com','fb.watch'].some(domain=>host===domain||host.endsWith('.'+domain));
+}
+function safeDownloadBlob(blob, filename) {
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=filename;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+function loadImageForPdf(file) {
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onerror=()=>reject(new Error('Could not read '+file.name));
+    reader.onload=()=>{
+      const img=new Image();
+      img.onload=()=>resolve({img,dataUrl:reader.result,type:file.type});
+      img.onerror=()=>reject(new Error('Unsupported or damaged image: '+file.name));
+      img.src=reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+async function convertImagesToPdf() {
+  const input=document.getElementById('imagePdfInput');
+  const files=Array.from(input.files||[]);
+  if(!files.length)return setMediaStatus('imagePdfStatus','Choose at least one image.',true);
+  if(!window.jspdf||!window.jspdf.jsPDF)return setMediaStatus('imagePdfStatus','PDF library did not load. Check your internet connection and refresh.',true);
+  if(files.length>40)return setMediaStatus('imagePdfStatus','Please select 40 images or fewer.',true);
+  const button=document.getElementById('imagePdfButton');button.disabled=true;
+  try{
+    const {jsPDF}=window.jspdf;
+    let pdf=null;
+    for(let i=0;i<files.length;i++){
+      setMediaStatus('imagePdfStatus',`Processing image ${i+1} of ${files.length}…`);
+      const {img,dataUrl,type}=await loadImageForPdf(files[i]);
+      const pageW=210,pageH=297,margin=10;
+      if(!pdf)pdf=new jsPDF({orientation:'p',unit:'mm',format:'a4',compress:true});
+      else pdf.addPage('a4','p');
+      const ratio=Math.min((pageW-2*margin)/img.width,(pageH-2*margin)/img.height);
+      const w=img.width*ratio,h=img.height*ratio;
+      let pdfData=dataUrl,fmt=type==='image/png'?'PNG':'JPEG';
+      if(type==='image/webp'){
+        const canvas=document.createElement('canvas');canvas.width=img.width;canvas.height=img.height;
+        canvas.getContext('2d').drawImage(img,0,0);pdfData=canvas.toDataURL('image/png');fmt='PNG';
+      }
+      pdf.addImage(pdfData,fmt,(pageW-w)/2,(pageH-h)/2,w,h,undefined,'FAST');
+    }
+    pdf.save('timesink-images.pdf');
+    setMediaStatus('imagePdfStatus',`Done! Created a ${files.length}-page PDF.`);
+  }catch(err){setMediaStatus('imagePdfStatus',err.message||'PDF conversion failed.',true);}
+  finally{button.disabled=false;}
+}
+const MAX_MEDIA_BYTES = 2 * 1024 * 1024 * 1024; // 2 GB
+function formatGb(bytes) {
+  return `${(bytes / (1024 * 1024 * 1024)).toFixed(2)} GB`;
+}
+async function fetchCappedBlob(url, maxBytes, onProgress) {
+  const response = await fetch(url, { mode: 'cors' });
+  if (!response.ok) {
+    throw new Error('The host rejected the request. The URL must be a public direct video file and allow CORS.');
+  }
+  const contentLength = Number(response.headers.get('content-length') || 0);
+  if (contentLength > maxBytes) {
+    throw new Error(`File exceeds the 2 GB limit (${formatGb(contentLength)}).`);
+  }
+  const contentType = (response.headers.get('content-type') || '').toLowerCase();
+  if (contentType && !contentType.startsWith('video/') && !contentType.includes('octet-stream')) {
+    throw new Error('The URL did not return a video file.');
+  }
+  if (!response.body || typeof response.body.getReader !== 'function') {
+    const blob = await response.blob();
+    if (blob.size > maxBytes) throw new Error('File exceeds the 2 GB limit.');
+    return blob;
+  }
+  const reader = response.body.getReader();
+  const chunks = [];
+  let received = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    received += value.byteLength;
+    if (received > maxBytes) {
+      await reader.cancel();
+      throw new Error('Download stopped: file exceeded the 2 GB limit.');
+    }
+    chunks.push(value);
+    if (onProgress) onProgress(received, contentLength);
+  }
+  return new Blob(chunks, { type: contentType || 'video/mp4' });
+}
+async function getVideoBlobForAudio() {
+  const file = document.getElementById('mp4FileInput').files?.[0];
+  if (file) {
+    if (file.size > MAX_MEDIA_BYTES) {
+      throw new Error(`Please use a video up to 2 GB (${formatGb(file.size)} selected).`);
+    }
+    return file;
+  }
+  const raw = document.getElementById('mp4UrlInput').value.trim();
+  if (!raw) throw new Error('Choose an MP4 file or paste a direct MP4 URL.');
+  const u = new URL(raw);
+  if (!['http:', 'https:'].includes(u.protocol)) throw new Error('Only HTTP/HTTPS URLs are allowed.');
+  if (isSocialPlatformUrl(u)) throw new Error('Social-media page links are not direct MP4 files. Use a file you own or a direct media URL.');
+  return fetchCappedBlob(u.href, MAX_MEDIA_BYTES, (received, total) => {
+    const pct = total ? ` (${Math.min(100, Math.round((received / total) * 100))}%)` : '';
+    setMediaStatus('mp3Status', `Downloading video… ${formatGb(received)}${pct}`);
+  });
+}
+function floatTo16BitPCM(input) {
+  const output=new Int16Array(input.length);
+  for(let i=0;i<input.length;i++){const s=Math.max(-1,Math.min(1,input[i]));output[i]=s<0?s*32768:s*32767;}
+  return output;
+}
+async function convertMp4ToMp3() {
+  const button=document.getElementById('mp3Button');button.disabled=true;
+  let audioCtx=null;
+  try{
+    if(!window.lamejs||!window.lamejs.Mp3Encoder)throw new Error('MP3 encoder did not load. Check your internet connection and refresh.');
+    setMediaStatus('mp3Status','Loading video…');
+    const blob=await getVideoBlobForAudio();
+    const buffer=await blob.arrayBuffer();
+    setMediaStatus('mp3Status','Decoding audio…');
+    const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+    if(!AudioContextClass)throw new Error('This browser does not support audio conversion.');
+    audioCtx=new AudioContextClass();
+    const decoded=await audioCtx.decodeAudioData(buffer.slice(0));
+    const channels=Math.min(2,decoded.numberOfChannels);
+    const sampleRate=Math.min(48000,Math.max(8000,decoded.sampleRate));
+    let left=decoded.getChannelData(0),right=channels===2?decoded.getChannelData(1):null;
+    if(decoded.sampleRate!==sampleRate){
+      const targetLength=Math.ceil(decoded.duration*sampleRate);
+      const resample=(src)=>{
+        const out=new Float32Array(targetLength),step=decoded.sampleRate/sampleRate;
+        for(let i=0;i<targetLength;i++){const pos=i*step,lo=Math.floor(pos),hi=Math.min(src.length-1,lo+1),frac=pos-lo;out[i]=src[lo]*(1-frac)+src[hi]*frac;}
+        return out;
+      };
+      left=resample(left);if(right)right=resample(right);
+    }
+    const encoder=new window.lamejs.Mp3Encoder(channels,sampleRate,128);
+    const left16=floatTo16BitPCM(left),right16=right?floatTo16BitPCM(right):null;
+    const chunks=[],frameSize=1152;
+    for(let i=0;i<left16.length;i+=frameSize){
+      const l=left16.subarray(i,i+frameSize);
+      const r=right16?right16.subarray(i,i+frameSize):undefined;
+      const data=channels===2?encoder.encodeBuffer(l,r):encoder.encodeBuffer(l);
+      if(data.length)chunks.push(new Uint8Array(data));
+      if(i%(frameSize*100)===0)setMediaStatus('mp3Status',`Encoding MP3… ${Math.min(100,Math.round(i/left16.length*100))}%`);
+    }
+    const end=encoder.flush();if(end.length)chunks.push(new Uint8Array(end));
+    const mp3=new Blob(chunks,{type:'audio/mpeg'});
+    safeDownloadBlob(mp3,'timesink-audio.mp3');
+    setMediaStatus('mp3Status',`Done! MP3 created (${(mp3.size/1024/1024).toFixed(2)} MB).`);
+  }catch(err){setMediaStatus('mp3Status',err.message||'MP3 conversion failed.',true);}
+  finally{if(audioCtx)try{await audioCtx.close();}catch{}button.disabled=false;}
+}
+async function downloadDirectVideo() {
+  const button = document.getElementById('videoDownloadButton');
+  button.disabled = true;
+  try {
+    const raw = document.getElementById('videoDownloadUrl').value.trim();
+    if (!raw) throw new Error('Paste a direct MP4 file URL first.');
+    const u = new URL(raw);
+    if (!['http:', 'https:'].includes(u.protocol)) throw new Error('Only HTTP/HTTPS URLs are allowed.');
+    if (isSocialPlatformUrl(u)) throw new Error('This is a social-media page link, not a direct video file. Use the platform’s official download/export option for content you own.');
+    setMediaStatus('videoDownloadStatus', 'Checking file size & downloading…');
+    const blob = await fetchCappedBlob(u.href, MAX_MEDIA_BYTES, (received, total) => {
+      const pct = total ? ` (${Math.min(100, Math.round((received / total) * 100))}%)` : '';
+      setMediaStatus('videoDownloadStatus', `Downloading video… ${formatGb(received)}${pct}`);
+    });
+    const path = u.pathname.split('/').pop() || 'video.mp4';
+    const name = /\.mp4$/i.test(path) ? path : 'timesink-video.mp4';
+    safeDownloadBlob(blob, name);
+    setMediaStatus('videoDownloadStatus', `Download started (${(blob.size / 1024 / 1024).toFixed(2)} MB).`);
+  } catch (err) {
+    setMediaStatus('videoDownloadStatus', err.message || 'Could not download this URL.', true);
+  } finally {
+    button.disabled = false;
+  }
 }
 
 /* ============ INIT ============ */
@@ -3157,7 +3777,8 @@ if ('serviceWorker' in navigator) {
   });
 }
 
-// Start the app
+// Start Firebase services, then initialize the app UI.
+initTimeSinkFirebase();
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', init);
 } else {
