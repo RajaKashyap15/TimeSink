@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <meta name="theme-color" content="#0a0a14">
-<meta name="color-scheme" content="dark">\n<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 
 <!-- Primary Meta Tags -->
 <title>TimeSink — The Ultimate Boredom Killer | 25+ Games & Tools</title>
@@ -478,7 +479,7 @@ footer a:hover{text-decoration:underline}
 #dashboardStats .stat-card{min-width:0}
 #dashboardActions{display:flex;flex-wrap:wrap;gap:10px}
 .dashboard-note{font-size:13px;color:var(--muted,#aaa)}
-\n
+
 
 /* ============ DONATION CARD & ANIMATED QR ============ */
 .donation-card{
@@ -487,14 +488,11 @@ footer a:hover{text-decoration:underline}
   border:1px solid rgba(120,115,245,.35);
   border-radius:14px;padding:18px 20px;
 }
-.guest-donation-section{
-  max-width:1100px;margin:28px auto 0;padding:0 20px;
-}
+.guest-donation-section{max-width:1100px;margin:28px auto 0;padding:0 20px;}
 .qr-animated-box{
   position:relative;width:128px;height:128px;flex:0 0 128px;
   border-radius:14px;display:flex;align-items:center;justify-content:center;
-  background:#0f0f1e;border:2px solid #7873f5;
-  overflow:hidden;
+  background:#0f0f1e;border:2px solid #7873f5;overflow:hidden;
   animation:qrGlowPulse 2.4s ease-in-out infinite;
   box-shadow:0 0 16px rgba(120,115,245,.35);
 }
@@ -502,8 +500,7 @@ footer a:hover{text-decoration:underline}
   content:'';position:absolute;left:0;right:0;height:3px;top:0;
   background:linear-gradient(90deg,transparent,#4ade80,#ff6ec4,transparent);
   box-shadow:0 0 10px rgba(74,222,128,.85);
-  animation:qrScanLine 2.2s linear infinite;
-  pointer-events:none;
+  animation:qrScanLine 2.2s linear infinite;pointer-events:none;
 }
 .qr-animated-box::after{
   content:'';position:absolute;inset:-2px;border-radius:14px;
@@ -511,37 +508,54 @@ footer a:hover{text-decoration:underline}
   background:linear-gradient(120deg,#ff6ec4,#7873f5,#4ade80,#ff6ec4) border-box;
   -webkit-mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);
   -webkit-mask-composite:xor;mask-composite:exclude;
-  animation:qrBorderShift 4s linear infinite;
-  pointer-events:none;
+  animation:qrBorderShift 4s linear infinite;pointer-events:none;
 }
-.qr-placeholder-inner{
-  color:#cfd0e8;font-size:12px;text-align:center;padding:10px;line-height:1.35;z-index:1;
-}
-.qr-placeholder-inner .qr-icon{
-  font-size:28px;display:block;margin-bottom:4px;
-  animation:qrIconBounce 2s ease-in-out infinite;
-}
-@keyframes qrGlowPulse{
-  0%,100%{box-shadow:0 0 12px rgba(120,115,245,.35);transform:scale(1);}
-  50%{box-shadow:0 0 24px rgba(255,110,196,.55),0 0 12px rgba(74,222,128,.35);transform:scale(1.03);}
-}
-@keyframes qrScanLine{
-  0%{top:-6px;opacity:.2;}
-  15%{opacity:1;}
-  85%{opacity:1;}
-  100%{top:100%;opacity:.2;}
-}
-@keyframes qrBorderShift{
-  0%{filter:hue-rotate(0deg);}
-  100%{filter:hue-rotate(360deg);}
-}
-@keyframes qrIconBounce{
-  0%,100%{transform:translateY(0);}
-  50%{transform:translateY(-3px);}
-}
+.qr-placeholder-inner{color:#cfd0e8;font-size:12px;text-align:center;padding:10px;line-height:1.35;z-index:1;}
+.qr-placeholder-inner .qr-icon{font-size:28px;display:block;margin-bottom:4px;animation:qrIconBounce 2s ease-in-out infinite;}
+@keyframes qrGlowPulse{0%,100%{box-shadow:0 0 12px rgba(120,115,245,.35);transform:scale(1);}50%{box-shadow:0 0 24px rgba(255,110,196,.55),0 0 12px rgba(74,222,128,.35);transform:scale(1.03);}}
+@keyframes qrScanLine{0%{top:-6px;opacity:.2;}15%{opacity:1;}85%{opacity:1;}100%{top:100%;opacity:.2;}}
+@keyframes qrBorderShift{0%{filter:hue-rotate(0deg);}100%{filter:hue-rotate(360deg);}}
+@keyframes qrIconBounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-3px);}}
 @media (prefers-reduced-motion: reduce){
   .qr-animated-box,.qr-animated-box::before,.qr-animated-box::after,.qr-placeholder-inner .qr-icon{animation:none!important;}
 }
+
+/* ============ STRESS RELIEF GAMES ============ */
+.stress-hub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+.stress-card{background:linear-gradient(145deg,#17172a,#23233e);border:1px solid #30304a;border-radius:14px;padding:16px;cursor:pointer;transition:transform .2s,border-color .2s}
+.stress-card:hover{transform:translateY(-2px);border-color:#7873f5}
+.stress-card .emoji{font-size:30px;margin-bottom:6px}
+.stress-card .title{font-weight:700;font-size:15px;color:#fff}
+.stress-card .desc{font-size:12px;color:#aaa;margin-top:4px}
+.bubble-wrap-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px;max-width:640px;margin:16px auto}
+.bubble-btn{aspect-ratio:1;border-radius:50%;border:2px solid rgba(120,115,245,.5);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.35),rgba(120,115,245,.25));cursor:pointer;transition:transform .12s,background .2s;font-size:18px;color:#fff}
+.bubble-btn.popped{background:#151526;border-color:#2a2a3e;opacity:.45;transform:scale(.88)}
+.fidget-pad{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;max-width:680px;margin:16px auto}
+.fidget-tile{background:#1a1a2e;border:1px solid #2e2e48;border-radius:14px;padding:18px;text-align:center;cursor:pointer;user-select:none;transition:transform .15s,background .2s}
+.fidget-tile:active{transform:scale(.95)}
+.sand-canvas,.ink-canvas,.zen-canvas,.lantern-canvas{background:#090913;border:2px solid #2a2a3e;border-radius:14px;max-width:100%}
+.affirm-card{background:linear-gradient(135deg,#1d1b38,#2a1f3d);border:1px solid rgba(255,110,196,.4);border-radius:18px;padding:32px 24px;text-align:center;max-width:640px;margin:18px auto}
+.affirm-quote{font-size:22px;font-weight:600;color:#fff;margin-bottom:10px}
+.chime-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.chime-bar{width:68px;height:210px;border-radius:14px;border:none;cursor:pointer;font-weight:700;color:#0a0a14;transition:transform .12s,box-shadow .2s}
+.chime-bar:active{transform:translateY(8px)}
+.seq-grid{display:grid;grid-template-columns:repeat(2,130px);gap:12px;justify-content:center;margin:18px auto}
+.seq-pad{height:110px;border-radius:16px;border:none;cursor:pointer;font-size:18px;font-weight:700;color:#fff;opacity:.75;transition:opacity .15s,transform .12s}
+.seq-pad.lit{opacity:1;transform:scale(1.05);box-shadow:0 0 24px rgba(255,255,255,.55)}
+.ground-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
+.ground-chip{padding:8px 14px;border-radius:999px;background:#1a1a2e;border:1px solid #353552;color:#ddd;cursor:pointer;font-size:13px}
+.ground-chip.done{background:rgba(74,222,128,.18);border-color:#4ade80;color:#86efac}
+
+
+/* ============ P2P FILE SHARE (10 GB+) ============ */
+.p2p-share-card{margin-top:16px;background:linear-gradient(145deg,#151b2e,#22223d);border:1px solid rgba(120,115,245,.42);border-radius:14px;padding:18px}
+.p2p-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:12px}
+.p2p-box{background:#0e101d;border:1px solid #2e2e4a;border-radius:12px;padding:14px}
+.p2p-box h4{font-size:15px;margin-bottom:6px;color:#fff}
+.p2p-box textarea{width:100%;min-height:84px;margin-top:8px;padding:9px;background:#080912;border:1px solid #353554;border-radius:8px;color:#dce0ff;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;resize:vertical}
+.p2p-progress-wrap{width:100%;height:10px;background:#090a14;border-radius:999px;overflow:hidden;border:1px solid #2f2f4d;margin-top:10px}
+.p2p-progress-bar{height:100%;width:0%;background:linear-gradient(90deg,#4ade80,#7873f5,#ff6ec4);transition:width .15s linear}
+.p2p-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:#aeb3d6;margin-top:8px}
 
 /* ============ MEDIA TOOLS ============ */
 .media-tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:18px;align-items:start}
@@ -590,6 +604,7 @@ footer a:hover{text-decoration:underline}
   <div class="cat-pill" data-cat="create" tabindex="0" role="tab">🎨 Create</div>
   <div class="cat-pill" data-cat="toys" tabindex="0" role="tab">🎪 Toys</div>
   <div class="cat-pill" data-cat="chill" tabindex="0" role="tab">🧘 Chill</div>
+  <div class="cat-pill" data-cat="stress" tabindex="0" role="tab">🌿 Stress Relief</div>
   <div class="cat-pill" data-cat="progress" tabindex="0" role="tab">🏆 Progress</div>
   <div class="cat-pill" data-cat="tools" tabindex="0" role="tab">🧰 Tools</div>
 </nav>
@@ -622,10 +637,143 @@ footer a:hover{text-decoration:underline}
   <div class="tab" data-tab="rng" data-cat="toys" tabindex="0" role="tab">🎲 RNG</div>
   <div class="tab" data-tab="wyr" data-cat="toys" tabindex="0" role="tab">🤔 WYR</div>
   <div class="tab" data-tab="breathing" data-cat="chill" tabindex="0" role="tab">🌬️ Breathe</div>
+  <div class="tab" data-tab="stressHub" data-cat="stress" tabindex="0" role="tab">🌿 Stress Hub</div>
+  <div class="tab" data-tab="bubbleWrap" data-cat="stress" tabindex="0" role="tab">🫧 Bubble Wrap</div>
+  <div class="tab" data-tab="fidgetCube" data-cat="stress" tabindex="0" role="tab">🎛️ Fidget Cube</div>
+  <div class="tab" data-tab="sandZen" data-cat="stress" tabindex="0" role="tab">🏖️ Zen Sand</div>
+  <div class="tab" data-tab="slimeStretch" data-cat="stress" tabindex="0" role="tab">🧪 Slime Stretch</div>
+  <div class="tab" data-tab="soundChimes" data-cat="stress" tabindex="0" role="tab">🎐 Sound Chimes</div>
+  <div class="tab" data-tab="affirmCards" data-cat="stress" tabindex="0" role="tab">💌 Calm Cards</div>
+  <div class="tab" data-tab="inkRipple" data-cat="stress" tabindex="0" role="tab">💧 Ink Ripples</div>
+  <div class="tab" data-tab="lanternSky" data-cat="stress" tabindex="0" role="tab">🏮 Sky Lanterns</div>
+  <div class="tab" data-tab="simonCalm" data-cat="stress" tabindex="0" role="tab">🌈 Color Flow</div>
+  <div class="tab" data-tab="grounding54321" data-cat="stress" tabindex="0" role="tab">🧭 5-4-3-2-1 Reset</div>
+  <div class="tab" data-tab="paperTear" data-cat="stress" tabindex="0" role="tab">✂️ Worry Shredder</div>
+
   <div class="tab" data-tab="pomodoro" data-cat="chill" tabindex="0" role="tab">🍅 Pomodoro</div>
 </nav>
 
 <main id="mainContent">
+
+  <!-- STRESS RELIEF HUB -->
+  <div class="panel" id="stressHub" role="tabpanel">
+    <h2>🌿 Stress Relief Studio</h2>
+    <p class="subtitle">11 tactile, low-pressure mini-games designed to calm your mind and reset focus.</p>
+    <div class="stress-hub-grid">
+      <div class="stress-card" onclick="switchTab('bubbleWrap')"><div class="emoji">🫧</div><div class="title">Bubble Wrap</div><div class="desc">Endless satisfying pops with auto-refill.</div></div>
+      <div class="stress-card" onclick="switchTab('fidgetCube')"><div class="emoji">🎛️</div><div class="title">Fidget Cube</div><div class="desc">Switches, clickers, spin counter & toggles.</div></div>
+      <div class="stress-card" onclick="switchTab('sandZen')"><div class="emoji">🏖️</div><div class="title">Zen Sand</div><div class="desc">Rake glowing sand dunes with touch or mouse.</div></div>
+      <div class="stress-card" onclick="switchTab('slimeStretch')"><div class="emoji">🧪</div><div class="title">Slime Stretch</div><div class="desc">Pull, swirl & squish elastic neon slime.</div></div>
+      <div class="stress-card" onclick="switchTab('soundChimes')"><div class="emoji">🎐</div><div class="title">Sound Chimes</div><div class="desc">Pentatonic harmonic bars for instant calm.</div></div>
+      <div class="stress-card" onclick="switchTab('affirmCards')"><div class="emoji">💌</div><div class="title">Calm Cards</div><div class="desc">Flip grounding prompts & breathing reminders.</div></div>
+      <div class="stress-card" onclick="switchTab('inkRipple')"><div class="emoji">💧</div><div class="title">Ink Ripples</div><div class="desc">Expanding watercolor rings on tap.</div></div>
+      <div class="stress-card" onclick="switchTab('lanternSky')"><div class="emoji">🏮</div><div class="title">Sky Lanterns</div><div class="desc">Release glowing lanterns into a night sky.</div></div>
+      <div class="tab-card stress-card" onclick="switchTab('simonCalm')"><div class="emoji">🌈</div><div class="title">Color Flow</div><div class="desc">Gentle musical memory sequence (no timers).</div></div>
+      <div class="stress-card" onclick="switchTab('grounding54321')"><div class="emoji">🧭</div><div class="title">5-4-3-2-1 Reset</div><div class="desc">Guided sensory grounding checklist.</div></div>
+      <div class="stress-card" onclick="switchTab('paperTear')"><div class="emoji">✂️</div><div class="title">Worry Shredder</div><div class="desc">Type a stressful thought and shred it away.</div></div>
+    </div>
+  </div>
+
+  <div class="panel" id="bubbleWrap" role="tabpanel">
+    <h2>🫧 Bubble Wrap</h2>
+    <p class="subtitle">Pop every bubble. Refills automatically when cleared.</p>
+    <div class="score-bar">Popped: <span id="bubblePopCount">0</span></div>
+    <div class="bubble-wrap-grid" id="bubbleGrid"></div>
+    <div class="controls"><button class="btn primary" onclick="initBubbles()">🔄 Refill Sheet</button></div>
+  </div>
+
+  <div class="panel" id="fidgetCube" role="tabpanel">
+    <h2>🎛️ Fidget Cube</h2>
+    <p class="subtitle">Click, flip, and spin your way through mental clutter.</p>
+    <div class="score-bar">Fidget Actions: <span id="fidgetCount">0</span> &nbsp;|&nbsp; Spin RPM: <span id="fidgetSpin">0</span></div>
+    <div class="fidget-pad">
+      <div class="fidget-tile" onclick="fidgetAction('click')">🔘<br><strong>Click Switch</strong><div id="fidgetSwitchState">OFF</div></div>
+      <div class="fidget-tile" onclick="fidgetAction('toggle')">🎚️<br><strong>Rocker</strong><div id="fidgetRockerState">Left</div></div>
+      <div class="fidget-tile" onclick="fidgetAction('roll')">⚙️<br><strong>Gear Roll</strong><div id="fidgetGearState">0 teeth</div></div>
+      <div class="fidget-tile" onclick="fidgetAction('spin')">🌀<br><strong>Gyro Spin</strong><div id="fidgetGyroState">Tap to spin</div></div>
+    </div>
+  </div>
+
+  <div class="panel" id="sandZen" role="tabpanel">
+    <h2>🏖️ Zen Sand Tray</h2>
+    <p class="subtitle">Drag across the sand to carve calming ridges.</p>
+    <canvas id="sandCanvas" class="sand-canvas" width="820" height="360"></canvas>
+    <div class="controls"><button class="btn primary" onclick="clearSand()">🧹 Smooth Sand</button></div>
+  </div>
+
+  <div class="panel" id="slimeStretch" role="tabpanel">
+    <h2>🧪 Slime Stretch</h2>
+    <p class="subtitle">Pull and drag the elastic slime blob to stretch it.</p>
+    <canvas id="slimeCanvas" class="zen-canvas" width="820" height="360"></canvas>
+    <div class="controls"><button class="btn primary" onclick="resetSlime()">🔄 Center Slime</button></div>
+  </div>
+
+  <div class="panel" id="soundChimes" role="tabpanel">
+    <h2>🎐 Sound Chimes</h2>
+    <p class="subtitle">Tap the harmonic bars to play a soothing pentatonic chord.</p>
+    <div class="chime-row">
+      <button class="chime-bar" style="background:#93c5fd" onclick="playChime(261.63,'C4')">C4</button>
+      <button class="chime-bar" style="background:#a5f3fc" onclick="playChime(293.66,'D4')">D4</button>
+      <button class="chime-bar" style="background:#86efac" onclick="playChime(329.63,'E4')">E4</button>
+      <button class="chime-bar" style="background:#fde68a" onclick="playChime(392.00,'G4')">G4</button>
+      <button class="chime-bar" style="background:#f9a8d4" onclick="playChime(440.00,'A4')">A4</button>
+      <button class="chime-bar" style="background:#c4b5fd" onclick="playChime(523.25,'C5')">C5</button>
+    </div>
+    <div class="controls"><button class="btn primary" onclick="playCalmArpeggio()">✨ Play Gentle Chord</button></div>
+  </div>
+
+  <div class="panel" id="affirmCards" role="tabpanel">
+    <h2>💌 Calm Cards</h2>
+    <p class="subtitle">Draw a grounding reminder whenever your mind races.</p>
+    <div class="affirm-card">
+      <div class="affirm-quote" id="affirmQuote">You do not have to solve everything in this exact minute.</div>
+      <p class="dashboard-note" id="affirmSub">Unclench your jaw and drop your shoulders.</p>
+    </div>
+    <div class="controls"><button class="btn primary" onclick="nextAffirmation()">🃏 Draw Next Card</button></div>
+  </div>
+
+  <div class="panel" id="inkRipple" role="tabpanel">
+    <h2>💧 Ink Ripples</h2>
+    <p class="subtitle">Click anywhere on the pond to send out glowing ripples.</p>
+    <canvas id="rippleCanvas" class="ink-canvas" width="820" height="360"></canvas>
+    <div class="controls"><button class="btn" onclick="ripples=[]">Clear Pond</button></div>
+  </div>
+
+  <div class="panel" id="lanternSky" role="tabpanel">
+    <h2>🏮 Sky Lanterns</h2>
+    <p class="subtitle">Click the night sky to release floating lanterns.</p>
+    <canvas id="lanternCanvas" class="lantern-canvas" width="820" height="360"></canvas>
+    <div class="controls"><button class="btn primary" onclick="spawnLanternBatch()">🏮 Release 5 Lanterns</button></div>
+  </div>
+
+  <div class="panel" id="simonCalm" role="tabpanel">
+    <h2>🌈 Color Flow</h2>
+    <p class="subtitle">Watch the gentle light pattern and repeat it at your own pace.</p>
+    <div class="score-bar">Round: <span id="calmSeqRound">0</span> &nbsp;|&nbsp; Status: <span id="calmSeqStatus">Ready</span></div>
+    <div class="seq-grid">
+      <button class="seq-pad" data-pad="0" style="background:#3b82f6" onclick="pressCalmPad(0)">Blue</button>
+      <button class="seq-pad" data-pad="1" style="background:#10b981" onclick="pressCalmPad(1)">Mint</button>
+      <button class="seq-pad" data-pad="2" style="background:#a855f7" onclick="pressCalmPad(2)">Iris</button>
+      <button class="seq-pad" data-pad="3" style="background:#ec4899" onclick="pressCalmPad(3)">Rose</button>
+    </div>
+    <div class="controls"><button class="btn primary" onclick="startCalmSequence()">▶️ Start Flow</button></div>
+  </div>
+
+  <div class="panel" id="grounding54321" role="tabpanel">
+    <h2>🧭 5-4-3-2-1 Sensory Reset</h2>
+    <p class="subtitle">Tap each prompt as you notice it around you.</p>
+    <div class="ground-chips" id="groundChips"></div>
+    <div class="controls"><button class="btn" onclick="resetGrounding()">🔄 Reset Checklist</button></div>
+  </div>
+
+  <div class="panel" id="paperTear" role="tabpanel">
+    <h2>✂️ Worry Shredder</h2>
+    <p class="subtitle">Write a stress trigger below and shred it into harmless confetti.</p>
+    <input id="worryInput" class="typing-input" type="text" maxlength="160" placeholder="Type a thought you want to let go of..." style="max-width:600px;margin:0 auto;display:block">
+    <div class="controls"><button class="btn danger" onclick="shredWorry()">✂️ Shred Thought</button></div>
+    <p id="shredStatus" class="subtitle" style="text-align:center;margin-top:12px" aria-live="polite"></p>
+  </div>
+
   <!-- MEDIA TOOLS -->
   <div class="panel" id="mediaTools" role="tabpanel">
     <h2>🧰 Media Tools</h2>
@@ -656,6 +804,57 @@ footer a:hover{text-decoration:underline}
         <p class="media-tool-note">YouTube, Instagram and Facebook page URLs are not supported as download sources here. Use each platform's official download/export feature for content you own or are authorized to save. TimeSink does not bypass logins, DRM or platform restrictions.</p>
       </section>
     </div>
+
+    <section class="p2p-share-card" aria-label="Peer-to-peer large file transfer">
+      <h3>📡 Direct P2P File Share (Any Format · 10 GB+ · 4-Digit Code Gate)</h3>
+      <p class="dashboard-note">Choose <strong>Sender</strong> or <strong>Receiver</strong>. Sender gets a <strong>4-digit pairing code</strong> to share over any chat app; transfer only begins after the Receiver confirms that exact 4-digit code. Preserves exact filename, MIME type, and raw bytes.</p>
+      <div class="controls" style="justify-content:flex-start;margin-top:10px;gap:10px">
+        <button class="btn primary" id="p2pRoleSenderBtn" type="button" onclick="p2pSelectRole('sender')">📤 Sender (Share File)</button>
+        <button class="btn" id="p2pRoleReceiverBtn" type="button" onclick="p2pSelectRole('receiver')">📥 Receiver (Confirm Code)</button>
+        <button class="btn danger" type="button" onclick="p2pCancelTransfer()">Cancel / Reset</button>
+      </div>
+
+      <div class="p2p-grid" style="margin-top:14px">
+        <div class="p2p-box" id="p2pSenderBox">
+          <h4>📤 Sender Mode</h4>
+          <input id="p2pFileInput" type="file" style="display:block;width:100%;margin:8px 0;padding:8px;background:#080912;border:1px solid #353554;border-radius:8px;color:#eee;font-size:12px">
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0">
+            <button class="btn primary" type="button" onclick="p2pCreateOffer()">Generate 4-Digit Code &amp; Offer</button>
+            <div style="background:#080912;border:1px solid #7873f5;border-radius:10px;padding:6px 14px;font-size:20px;font-weight:800;letter-spacing:6px;color:#4ade80" id="p2pCodeDisplay">----</div>
+          </div>
+          <label for="p2pLocalSdp" style="display:block;margin-top:6px;font-size:11px;color:#9ea4cc">Share this Offer packet with Receiver (along with your 4-digit code):</label>
+          <textarea id="p2pLocalSdp" readonly placeholder="Offer packet appears here..."></textarea>
+          <label for="p2pRemoteAnswerInput" style="display:block;margin-top:8px;font-size:11px;color:#9ea4cc">Paste Receiver's confirmed Answer packet:</label>
+          <textarea id="p2pRemoteAnswerInput" placeholder="Paste Answer packet from Receiver..."></textarea>
+          <div class="controls" style="justify-content:flex-start;margin-top:6px">
+            <button class="btn success" type="button" onclick="p2pApplyAnswer()">Verify Code &amp; Start Sending</button>
+            <button class="btn" type="button" onclick="p2pCopyText('p2pLocalSdp')">Copy Offer</button>
+          </div>
+        </div>
+
+        <div class="p2p-box" id="p2pReceiverBox" style="opacity:.7">
+          <h4>📥 Receiver Mode</h4>
+          <label for="p2pConfirmCodeInput" style="display:block;margin-top:6px;font-size:11px;color:#9ea4cc">1. Enter 4-digit code from Sender:</label>
+          <input id="p2pConfirmCodeInput" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="e.g. 4829" style="display:block;width:180px;margin:6px 0 10px;padding:9px 12px;background:#080912;border:1px solid #45456b;border-radius:8px;color:#fff;font-size:18px;letter-spacing:5px;font-weight:700">
+          <label for="p2pRemoteOfferInput" style="display:block;font-size:11px;color:#9ea4cc">2. Paste Sender's Offer packet:</label>
+          <textarea id="p2pRemoteOfferInput" placeholder="Paste Offer packet from Sender..."></textarea>
+          <div class="controls" style="justify-content:flex-start;margin-top:6px">
+            <button class="btn primary" type="button" onclick="p2pAcceptOfferAndCreateAnswer()">Confirm Code &amp; Create Answer</button>
+            <button class="btn" type="button" onclick="p2pCopyText('p2pLocalAnswer')">Copy Answer</button>
+          </div>
+          <label for="p2pLocalAnswer" style="display:block;margin-top:8px;font-size:11px;color:#9ea4cc">3. Send this Answer packet back to Sender:</label>
+          <textarea id="p2pLocalAnswer" readonly placeholder="Answer packet appears here..."></textarea>
+        </div>
+      </div>
+
+      <div class="p2p-progress-wrap" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="p2p-progress-bar" id="p2pProgressBar"></div>
+      </div>
+      <div class="p2p-meta">
+        <span id="p2pStatus" aria-live="polite">Choose Sender or Receiver to begin.</span>
+        <span id="p2pStats">0% · 0 MB/s</span>
+      </div>
+    </section>
   </div>
 
   <!-- HOME -->
@@ -1074,7 +1273,6 @@ footer a:hover{text-decoration:underline}
 
 <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-<!-- Guest-only Donation Section (hidden when signed in; shown at bottom of every page/game for guests) -->
 <section id="guestDonationSection" class="guest-donation-section" aria-label="Donate for Wellbeing">
   <div class="stat-card donation-card">
     <div style="flex:1;min-width:190px">
@@ -1133,10 +1331,12 @@ footer a:hover{text-decoration:underline}
     <p id="accountMessage" role="status" aria-live="polite" style="margin-top:14px;font-size:13px"></p>
   </div>
 </div>
-\n<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-\n<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js" defer></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js" defer></script>
 <script>
 /* ============ ERROR HANDLING ============ */
@@ -2227,8 +2427,8 @@ function clickCoin(e) {
   const n = document.createElement('div');
   n.className = 'float-num';
   n.textContent = '+' + power;
-  n.style.left = e.clientX + 'px';
-  n.style.top = e.clientY + 'px';
+  n.style.left = (e && e.clientX ? e.clientX : window.innerWidth / 2) + 'px';
+  n.style.top = (e && e.clientY ? e.clientY : window.innerHeight / 2) + 'px';
   document.body.appendChild(n);
   setTimeout(() => n.remove(), 1000);
   updateHeader();
@@ -3807,6 +4007,574 @@ async function downloadDirectVideo() {
   }
 }
 
+
+/* ============ STRESS RELIEF GAMES ============ */
+let bubblePopCount = 0;
+function initBubbles() {
+  const grid = document.getElementById('bubbleGrid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  for (let i = 0; i < 48; i++) {
+    const b = document.createElement('button');
+    b.className = 'bubble-btn';
+    b.type = 'button';
+    b.textContent = '○';
+    b.onclick = () => {
+      if (b.classList.contains('popped')) return;
+      b.classList.add('popped');
+      b.textContent = '•';
+      bubblePopCount++;
+      document.getElementById('bubblePopCount').textContent = bubblePopCount;
+      playSound('click');
+      if (grid.querySelectorAll('.bubble-btn:not(.popped)').length === 0) {
+        showToast('🫧 Sheet Cleared!', 'Refilling fresh bubbles…');
+        setTimeout(initBubbles, 650);
+      }
+    };
+    grid.appendChild(b);
+  }
+}
+initBubbles();
+
+let fidgetCount = 0, fidgetSwitch = false, fidgetRockerLeft = true, fidgetGear = 0, fidgetSpin = 0;
+function fidgetAction(kind) {
+  fidgetCount++;
+  playSound('click');
+  if (kind === 'click') {
+    fidgetSwitch = !fidgetSwitch;
+    document.getElementById('fidgetSwitchState').textContent = fidgetSwitch ? 'ON' : 'OFF';
+  } else if (kind === 'toggle') {
+    fidgetRockerLeft = !fidgetRockerLeft;
+    document.getElementById('fidgetRockerState').textContent = fidgetRockerLeft ? 'Left' : 'Right';
+  } else if (kind === 'roll') {
+    fidgetGear += 6;
+    document.getElementById('fidgetGearState').textContent = fidgetGear + ' teeth';
+  } else if (kind === 'spin') {
+    fidgetSpin += 120;
+    document.getElementById('fidgetGyroState').textContent = 'Spinning!';
+  }
+  document.getElementById('fidgetCount').textContent = fidgetCount;
+  document.getElementById('fidgetSpin').textContent = fidgetSpin;
+}
+
+const sandCanvas = document.getElementById('sandCanvas');
+const sandCtx = sandCanvas ? sandCanvas.getContext('2d') : null;
+let sandDown = false;
+function clearSand() {
+  if (!sandCtx) return;
+  const g = sandCtx.createLinearGradient(0, 0, sandCanvas.width, sandCanvas.height);
+  g.addColorStop(0, '#2c221e'); g.addColorStop(1, '#1b1629');
+  sandCtx.fillStyle = g; sandCtx.fillRect(0, 0, sandCanvas.width, sandCanvas.height);
+}
+if (sandCanvas && sandCtx) {
+  clearSand();
+  const rake = e => {
+    if (!sandDown) return;
+    const r = sandCanvas.getBoundingClientRect();
+    const x = (e.clientX - r.left) * (sandCanvas.width / r.width);
+    const y = (e.clientY - r.top) * (sandCanvas.height / r.height);
+    for (let k = -2; k <= 2; k++) {
+      sandCtx.strokeStyle = k % 2 === 0 ? 'rgba(251,191,36,.35)' : 'rgba(167,139,250,.35)';
+      sandCtx.lineWidth = 4;
+      sandCtx.beginPath(); sandCtx.arc(x, y + k * 8, 10, 0, Math.PI * 2); sandCtx.stroke();
+    }
+  };
+  sandCanvas.addEventListener('pointerdown', e => { sandDown = true; rake(e); });
+  sandCanvas.addEventListener('pointermove', rake);
+  window.addEventListener('pointerup', () => sandDown = false);
+}
+
+const slimeCanvas = document.getElementById('slimeCanvas');
+const slimeCtx = slimeCanvas ? slimeCanvas.getContext('2d') : null;
+let slimePt = { x: 410, y: 180 }, slimePull = false;
+function resetSlime() { slimePt = { x: 410, y: 180 }; drawSlime(); }
+function drawSlime() {
+  if (!slimeCtx) return;
+  slimeCtx.clearRect(0, 0, slimeCanvas.width, slimeCanvas.height);
+  slimeCtx.fillStyle = '#090913'; slimeCtx.fillRect(0, 0, slimeCanvas.width, slimeCanvas.height);
+  const cx = slimeCanvas.width / 2, cy = slimeCanvas.height / 2;
+  const grad = slimeCtx.createLinearGradient(cx - 120, cy - 80, slimePt.x + 90, slimePt.y + 80);
+  grad.addColorStop(0, '#4ade80'); grad.addColorStop(0.5, '#7873f5'); grad.addColorStop(1, '#ff6ec4');
+  slimeCtx.fillStyle = grad;
+  slimeCtx.beginPath();
+  slimeCtx.ellipse((cx + slimePt.x) / 2, (cy + slimePt.y) / 2, 95 + Math.hypot(slimePt.x - cx, slimePt.y - cy) * 0.35, 68, Math.atan2(slimePt.y - cy, slimePt.x - cx), 0, Math.PI * 2);
+  slimeCtx.fill();
+}
+if (slimeCanvas && slimeCtx) {
+  resetSlime();
+  slimeCanvas.addEventListener('pointerdown', () => slimePull = true);
+  slimeCanvas.addEventListener('pointermove', e => {
+    if (!slimePull) return;
+    const r = slimeCanvas.getBoundingClientRect();
+    slimePt.x = (e.clientX - r.left) * (slimeCanvas.width / r.width);
+    slimePt.y = (e.clientY - r.top) * (slimeCanvas.height / r.height);
+    drawSlime();
+  });
+  window.addEventListener('pointerup', () => { if (slimePull) { slimePull = false; resetSlime(); } });
+}
+
+function playChime(freq) {
+  const ctx = getAudio();
+  if (!ctx) return;
+  const now = ctx.currentTime;
+  const osc = ctx.createOscillator(); const g = ctx.createGain();
+  osc.type = 'sine'; osc.frequency.setValueAtTime(freq, now);
+  g.gain.setValueAtTime(0.14, now);
+  g.gain.exponentialRampToValueAtTime(0.0008, now + 1.4);
+  osc.connect(g); g.connect(ctx.destination);
+  osc.start(now); osc.stop(now + 1.45);
+}
+function playCalmArpeggio() {
+  [261.63, 329.63, 392.00, 523.25].forEach((f, i) => setTimeout(() => playChime(f), i * 160));
+}
+
+const AFFIRMATIONS = [
+  ["You do not have to solve everything in this exact minute.", "Unclench your jaw and drop your shoulders."],
+  ["Progress can be slow and still be real.", "Take one quiet inhale through your nose."],
+  ["Rest is maintenance, not laziness.", "Let the next task wait 60 seconds."],
+  ["This feeling is temporary; your steadiness stays.", "Soften your gaze on one calm color."]
+];
+let affirmIdx = 0;
+function nextAffirmation() {
+  affirmIdx = (affirmIdx + 1) % AFFIRMATIONS.length;
+  document.getElementById('affirmQuote').textContent = AFFIRMATIONS[affirmIdx][0];
+  document.getElementById('affirmSub').textContent = AFFIRMATIONS[affirmIdx][1];
+}
+
+const rippleCanvas = document.getElementById('rippleCanvas');
+const rippleCtx = rippleCanvas ? rippleCanvas.getContext('2d') : null;
+let ripples = [];
+if (rippleCanvas && rippleCtx) {
+  rippleCanvas.addEventListener('click', e => {
+    const r = rippleCanvas.getBoundingClientRect();
+    ripples.push({ x: (e.clientX - r.left) * (rippleCanvas.width / r.width), y: (e.clientY - r.top) * (rippleCanvas.height / r.height), radius: 4, hue: 180 + Math.random() * 140 });
+    playChime(392 + Math.random() * 160);
+  });
+  (function stepRipples() {
+    rippleCtx.fillStyle = 'rgba(9,9,19,0.22)';
+    rippleCtx.fillRect(0, 0, rippleCanvas.width, rippleCanvas.height);
+    for (let i = ripples.length - 1; i >= 0; i--) {
+      const rp = ripples[i];
+      rp.radius += 1.6;
+      const alpha = Math.max(0, 1 - rp.radius / 180);
+      rippleCtx.strokeStyle = `hsla(${rp.hue},90%,70%,${alpha})`;
+      rippleCtx.lineWidth = 2.5;
+      rippleCtx.beginPath(); rippleCtx.arc(rp.x, rp.y, rp.radius, 0, Math.PI * 2); rippleCtx.stroke();
+      if (alpha <= 0.02) ripples.splice(i, 1);
+    }
+    requestAnimationFrame(stepRipples);
+  })();
+}
+
+const lanternCanvas = document.getElementById('lanternCanvas');
+const lanternCtx = lanternCanvas ? lanternCanvas.getContext('2d') : null;
+let lanterns = [];
+function spawnLanternAt(x, y) {
+  lanterns.push({ x, y, vy: -0.7 - Math.random() * 0.6, drift: (Math.random() - 0.5) * 0.5, size: 12 + Math.random() * 8 });
+}
+function spawnLanternBatch() {
+  if (!lanternCanvas) return;
+  for (let i = 0; i < 5; i++) spawnLanternAt(80 + Math.random() * (lanternCanvas.width - 160), lanternCanvas.height - 20);
+}
+if (lanternCanvas && lanternCtx) {
+  spawnLanternBatch();
+  lanternCanvas.addEventListener('click', e => {
+    const r = lanternCanvas.getBoundingClientRect();
+    spawnLanternAt((e.clientX - r.left) * (lanternCanvas.width / r.width), (e.clientY - r.top) * (lanternCanvas.height / r.height));
+  });
+  (function stepLanterns() {
+    lanternCtx.fillStyle = '#070b1d'; lanternCtx.fillRect(0, 0, lanternCanvas.width, lanternCanvas.height);
+    for (let i = lanterns.length - 1; i >= 0; i--) {
+      const l = lanterns[i];
+      l.y += l.vy; l.x += Math.sin(l.y * 0.03) * 0.4 + l.drift * 0.2;
+      const glow = lanternCtx.createRadialGradient(l.x, l.y, 2, l.x, l.y, l.size * 2.4);
+      glow.addColorStop(0, 'rgba(253,224,71,.95)'); glow.addColorStop(0.5, 'rgba(251,146,60,.45)'); glow.addColorStop(1, 'rgba(251,146,60,0)');
+      lanternCtx.fillStyle = glow; lanternCtx.beginPath(); lanternCtx.arc(l.x, l.y, l.size * 2.4, 0, Math.PI * 2); lanternCtx.fill();
+      lanternCtx.fillStyle = '#fb923c'; lanternCtx.fillRect(l.x - l.size * 0.45, l.y - l.size * 0.55, l.size * 0.9, l.size * 1.1);
+      if (l.y < -40) lanterns.splice(i, 1);
+    }
+    requestAnimationFrame(stepLanterns);
+  })();
+}
+
+let calmSeq = [], calmUserIdx = 0, calmPlaying = false;
+const CALM_FREQS = [261.63, 329.63, 392.00, 523.25];
+function startCalmSequence() {
+  calmSeq = [Math.floor(Math.random() * 4)];
+  calmUserIdx = 0;
+  document.getElementById('calmSeqRound').textContent = calmSeq.length;
+  playCalmSeq();
+}
+function playCalmSeq() {
+  calmPlaying = true;
+  document.getElementById('calmSeqStatus').textContent = 'Watch…';
+  calmSeq.forEach((pad, idx) => {
+    setTimeout(() => {
+      const el = document.querySelector(`.seq-pad[data-pad="${pad}"]`);
+      if (el) el.classList.add('lit');
+      playChime(CALM_FREQS[pad]);
+      setTimeout(() => { if (el) el.classList.remove('lit'); }, 350);
+      if (idx === calmSeq.length - 1) {
+        calmPlaying = false;
+        document.getElementById('calmSeqStatus').textContent = 'Your turn';
+      }
+    }, idx * 620);
+  });
+}
+function pressCalmPad(pad) {
+  if (calmPlaying || !calmSeq.length) return;
+  const el = document.querySelector(`.seq-pad[data-pad="${pad}"]`);
+  if (el) { el.classList.add('lit'); setTimeout(() => el.classList.remove('lit'), 220); }
+  playChime(CALM_FREQS[pad]);
+  if (pad === calmSeq[calmUserIdx]) {
+    calmUserIdx++;
+    if (calmUserIdx === calmSeq.length) {
+      calmUserIdx = 0;
+      calmSeq.push(Math.floor(Math.random() * 4));
+      document.getElementById('calmSeqRound').textContent = calmSeq.length;
+      document.getElementById('calmSeqStatus').textContent = 'Nice flow!';
+      setTimeout(playCalmSeq, 700);
+    }
+  } else {
+    document.getElementById('calmSeqStatus').textContent = 'No rush — try again';
+    calmUserIdx = 0;
+    setTimeout(playCalmSeq, 700);
+  }
+}
+
+const GROUND_PROMPTS = [
+  '👀 5 things you can see',
+  '✋ 4 things you can touch',
+  '👂 3 things you can hear',
+  '👃 2 things you can smell',
+  '💛 1 thing you appreciate'
+];
+function resetGrounding() {
+  const wrap = document.getElementById('groundChips');
+  if (!wrap) return;
+  wrap.innerHTML = GROUND_PROMPTS.map(txt => `<button type="button" class="ground-chip" onclick="this.classList.toggle('done');playSound('click')">${txt}</button>`).join('');
+}
+resetGrounding();
+
+function shredWorry() {
+  const input = document.getElementById('worryInput');
+  const status = document.getElementById('shredStatus');
+  if (!input || !input.value.trim()) {
+    if (status) status.textContent = 'Type a thought first to shred it.';
+    return;
+  }
+  input.value = '';
+  spawnConfetti();
+  playSound('match');
+  if (status) status.textContent = '✂️ Shredded and released. Take a slow breath.';
+}
+
+
+/* ============ P2P FILE SHARE (WEBRTC DATACHANNEL, 10GB+, 4-DIGIT CODE) ============ */
+const P2P_MAX_BYTES = 25 * 1024 * 1024 * 1024; // 25 GB
+const P2P_CHUNK_SIZE = 64 * 1024; // 64 KB
+const P2P_LOW_WATER = 4 * 1024 * 1024; // 4 MB
+const P2P_ICE_CONFIG = {
+  iceServers: [
+    { urls: 'stun:stun.l.google.com:19302' },
+    { urls: 'stun:stun1.l.google.com:19302' }
+  ]
+};
+
+let p2pRole = 'sender';
+let p2pPc = null;
+let p2pChannel = null;
+let p2pSendAbort = false;
+let p2pPairingCode = '';
+let p2pCodeVerified = false;
+let p2pRecvMeta = null;
+let p2pRecvBytes = 0;
+let p2pRecvChunks = [];
+let p2pWritable = null;
+let p2pLastTickTime = 0;
+let p2pLastTickBytes = 0;
+
+function p2pSelectRole(role) {
+  p2pRole = role;
+  const sBtn = document.getElementById('p2pRoleSenderBtn');
+  const rBtn = document.getElementById('p2pRoleReceiverBtn');
+  const sBox = document.getElementById('p2pSenderBox');
+  const rBox = document.getElementById('p2pReceiverBox');
+  if (sBtn) sBtn.className = role === 'sender' ? 'btn primary' : 'btn';
+  if (rBtn) rBtn.className = role === 'receiver' ? 'btn primary' : 'btn';
+  if (sBox) { sBox.style.opacity = role === 'sender' ? '1' : '.55'; sBox.style.borderColor = role === 'sender' ? '#7873f5' : '#2e2e4a'; }
+  if (rBox) { rBox.style.opacity = role === 'receiver' ? '1' : '.55'; rBox.style.borderColor = role === 'receiver' ? '#4ade80' : '#2e2e4a'; }
+  p2pSetStatus(role === 'sender' ? 'Sender mode active: pick any file and generate a 4-digit code.' : 'Receiver mode active: enter the 4-digit code from Sender and paste Offer.');
+}
+
+function p2pGenerate4DigitCode() {
+  if (window.crypto && window.crypto.getRandomValues) {
+    const arr = new Uint32Array(1);
+    window.crypto.getRandomValues(arr);
+    return String(arr[0] % 10000).padStart(4, '0');
+  }
+  return String(Math.floor(Math.random() * 10000)).padStart(4, '0');
+}
+
+function p2pEncodePacket(obj) {
+  return btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
+}
+
+function p2pDecodePacket(str) {
+  return JSON.parse(decodeURIComponent(escape(atob(str))));
+}
+
+function p2pFormatBytes(bytes) {
+  if (bytes >= 1024 ** 3) return (bytes / (1024 ** 3)).toFixed(2) + ' GB';
+  if (bytes >= 1024 ** 2) return (bytes / (1024 ** 2)).toFixed(1) + ' MB';
+  return (bytes / 1024).toFixed(0) + ' KB';
+}
+
+function p2pSetStatus(msg, isError = false) {
+  const el = document.getElementById('p2pStatus');
+  if (el) { el.textContent = msg; el.style.color = isError ? '#fca5a5' : '#a5e5bf'; }
+}
+
+function p2pUpdateProgress(doneBytes, totalBytes) {
+  const pct = totalBytes > 0 ? Math.min(100, (doneBytes / totalBytes) * 100) : 0;
+  const bar = document.getElementById('p2pProgressBar');
+  if (bar) bar.style.width = pct.toFixed(1) + '%';
+  const now = performance.now();
+  let speedText = '';
+  if (p2pLastTickTime > 0 && now > p2pLastTickTime) {
+    const dt = (now - p2pLastTickTime) / 1000;
+    const bps = Math.max(0, doneBytes - p2pLastTickBytes) / dt;
+    speedText = ' · ' + p2pFormatBytes(bps) + '/s';
+  }
+  p2pLastTickTime = now;
+  p2pLastTickBytes = doneBytes;
+  const stats = document.getElementById('p2pStats');
+  if (stats) stats.textContent = `${pct.toFixed(1)}% (${p2pFormatBytes(doneBytes)} / ${p2pFormatBytes(totalBytes)})${speedText}`;
+}
+
+function p2pCopyText(id) {
+  const el = document.getElementById(id);
+  if (!el || !el.value.trim()) return showToast('Nothing to copy', 'Generate the packet first.');
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(el.value).then(() => showToast('Copied', 'Packet copied.')).catch(() => fallbackCopy(el.value));
+  } else {
+    fallbackCopy(el.value);
+  }
+}
+
+function p2pWaitIceComplete(pc) {
+  return new Promise(resolve => {
+    if (pc.iceGatheringState === 'complete') return resolve();
+    const onChange = () => {
+      if (pc.iceGatheringState === 'complete') {
+        pc.removeEventListener('icegatheringstatechange', onChange);
+        resolve();
+      }
+    };
+    pc.addEventListener('icegatheringstatechange', onChange);
+    setTimeout(resolve, 2500);
+  });
+}
+
+function p2pInitPeerConnection(isSender) {
+  p2pSendAbort = false;
+  if (p2pPc) { try { p2pPc.close(); } catch {} }
+  p2pPc = new RTCPeerConnection(P2P_ICE_CONFIG);
+  if (isSender) {
+    p2pChannel = p2pPc.createDataChannel('timesink-file', { ordered: true });
+    p2pChannel.binaryType = 'arraybuffer';
+    p2pChannel.bufferedAmountLowThreshold = P2P_LOW_WATER;
+    p2pChannel.onopen = () => {
+      if (!p2pCodeVerified) {
+        p2pSetStatus('Blocked: 4-digit code not confirmed yet.', true);
+        p2pChannel.close();
+        return;
+      }
+      p2pSendSelectedFile();
+    };
+  } else {
+    p2pPc.ondatachannel = event => {
+      p2pChannel = event.channel;
+      p2pChannel.binaryType = 'arraybuffer';
+      p2pBindReceiverChannel(p2pChannel);
+    };
+  }
+}
+
+async function p2pCreateOffer() {
+  const file = document.getElementById('p2pFileInput')?.files?.[0];
+  if (!file) return p2pSetStatus('Select any file first.', true);
+  if (file.size > P2P_MAX_BYTES) return p2pSetStatus(`File exceeds 25 GB limit (${p2pFormatBytes(file.size)}).`, true);
+  try {
+    p2pPairingCode = p2pGenerate4DigitCode();
+    p2pCodeVerified = false;
+    const codeDisp = document.getElementById('p2pCodeDisplay');
+    if (codeDisp) codeDisp.textContent = p2pPairingCode;
+    p2pInitPeerConnection(true);
+    const offer = await p2pPc.createOffer();
+    await p2pPc.setLocalDescription(offer);
+    p2pSetStatus('Generating 4-digit protected Offer…');
+    await p2pWaitIceComplete(p2pPc);
+    const packet = { code: p2pPairingCode, sdp: p2pPc.localDescription };
+    const sdpBox = document.getElementById('p2pLocalSdp');
+    if (sdpBox) sdpBox.value = p2pEncodePacket(packet);
+    p2pSetStatus(`4-digit code ${p2pPairingCode} generated. Share code + Offer packet with Receiver.`);
+  } catch (err) {
+    p2pSetStatus(err.message || 'Could not create offer.', true);
+  }
+}
+
+async function p2pApplyAnswer() {
+  const raw = (document.getElementById('p2pRemoteAnswerInput')?.value || '').trim();
+  if (!p2pPc || !raw) return p2pSetStatus('Generate an Offer first and paste Receiver Answer.', true);
+  try {
+    const packet = p2pDecodePacket(raw);
+    if (!packet || packet.code !== p2pPairingCode || !packet.sdp) {
+      p2pCodeVerified = false;
+      return p2pSetStatus('4-digit code mismatch! Transfer refused for privacy.', true);
+    }
+    p2pCodeVerified = true;
+    await p2pPc.setRemoteDescription(packet.sdp);
+    p2pSetStatus('4-digit code confirmed! Establishing P2P channel to send exact file…');
+  } catch (err) {
+    p2pSetStatus('Invalid Answer packet.', true);
+  }
+}
+
+async function p2pAcceptOfferAndCreateAnswer() {
+  const enteredCode = (document.getElementById('p2pConfirmCodeInput')?.value || '').trim();
+  const raw = (document.getElementById('p2pRemoteOfferInput')?.value || '').trim();
+  if (!/^[0-9]{4}$/.test(enteredCode)) return p2pSetStatus('Enter the exact 4-digit code from Sender first.', true);
+  if (!raw) return p2pSetStatus('Paste Sender Offer packet first.', true);
+  try {
+    const packet = p2pDecodePacket(raw);
+    if (!packet || packet.code !== enteredCode || !packet.sdp) {
+      return p2pSetStatus('4-digit code does not match Offer. Transfer blocked.', true);
+    }
+    p2pPairingCode = enteredCode;
+    p2pCodeVerified = true;
+    p2pInitPeerConnection(false);
+    await p2pPc.setRemoteDescription(packet.sdp);
+    const answer = await p2pPc.createAnswer();
+    await p2pPc.setLocalDescription(answer);
+    p2pSetStatus('Code confirmed! Gathering network candidates for Answer…');
+    await p2pWaitIceComplete(p2pPc);
+    const ansBox = document.getElementById('p2pLocalAnswer');
+    if (ansBox) ansBox.value = p2pEncodePacket({ code: p2pPairingCode, sdp: p2pPc.localDescription });
+    p2pSetStatus(`Code ${p2pPairingCode} confirmed. Send Answer packet back to Sender to start transfer.`);
+  } catch (err) {
+    p2pSetStatus('Invalid Offer packet or connection error.', true);
+  }
+}
+
+function p2pWaitForDrain(channel) {
+  return new Promise((resolve, reject) => {
+    if (channel.bufferedAmount <= P2P_LOW_WATER) return resolve();
+    const onLow = () => { channel.removeEventListener('bufferedamountlow', onLow); resolve(); };
+    channel.addEventListener('bufferedamountlow', onLow);
+    const guard = setInterval(() => {
+      if (p2pSendAbort || channel.readyState !== 'open') {
+        clearInterval(guard); channel.removeEventListener('bufferedamountlow', onLow);
+        reject(new Error('Transfer cancelled or closed.'));
+      }
+    }, 250);
+  });
+}
+
+async function p2pSendSelectedFile() {
+  const file = document.getElementById('p2pFileInput')?.files?.[0];
+  if (!file || !p2pChannel || p2pChannel.readyState !== 'open' || !p2pCodeVerified) return;
+  p2pLastTickTime = performance.now(); p2pLastTickBytes = 0;
+  const exactMime = file.type || 'application/octet-stream';
+  p2pChannel.send(JSON.stringify({ type: 'meta', code: p2pPairingCode, name: file.name, size: file.size, mime: exactMime }));
+  let offset = 0;
+  try {
+    while (offset < file.size) {
+      if (p2pSendAbort || p2pChannel.readyState !== 'open') throw new Error('Transfer stopped.');
+      const buf = await file.slice(offset, offset + P2P_CHUNK_SIZE).arrayBuffer();
+      p2pChannel.send(buf);
+      offset += buf.byteLength;
+      p2pUpdateProgress(offset, file.size);
+      p2pSetStatus(`Sending ${file.name} (${exactMime})…`);
+      if (p2pChannel.bufferedAmount > P2P_LOW_WATER) await p2pWaitForDrain(p2pChannel);
+    }
+    p2pChannel.send(JSON.stringify({ type: 'done', code: p2pPairingCode, size: file.size }));
+    p2pSetStatus(`Sent exact file ${file.name} (${p2pFormatBytes(file.size)}).`);
+  } catch (err) {
+    p2pSetStatus(err.message || 'Send failed.', true);
+  }
+}
+
+function p2pBindReceiverChannel(channel) {
+  p2pRecvMeta = null; p2pRecvBytes = 0; p2pRecvChunks = []; p2pWritable = null;
+  p2pLastTickTime = performance.now(); p2pLastTickBytes = 0;
+
+  channel.onmessage = async event => {
+    if (typeof event.data === 'string') {
+      let msg = null;
+      try { msg = JSON.parse(event.data); } catch { return; }
+      if (msg.type === 'meta') {
+        if (!p2pCodeVerified || msg.code !== p2pPairingCode) {
+          p2pSetStatus('Blocked metadata: 4-digit code mismatch.', true);
+          channel.close();
+          return;
+        }
+        if (msg.size > P2P_MAX_BYTES) {
+          p2pSetStatus('Incoming file exceeds 25 GB limit.', true);
+          channel.close();
+          return;
+        }
+        p2pRecvMeta = msg; p2pRecvBytes = 0; p2pRecvChunks = [];
+        if (msg.size > 512 * 1024 * 1024 && window.showSaveFilePicker) {
+          try {
+            const handle = await window.showSaveFilePicker({ suggestedName: msg.name || 'shared-file' });
+            p2pWritable = await handle.createWritable();
+            p2pSetStatus(`Streaming exact file ${msg.name} directly to disk…`);
+          } catch { p2pWritable = null; }
+        }
+        if (!p2pWritable) p2pSetStatus(`Receiving ${msg.name} (${p2pFormatBytes(msg.size)})…`);
+      } else if (msg.type === 'done' && p2pRecvMeta && msg.code === p2pPairingCode) {
+        if (p2pWritable) {
+          await p2pWritable.close(); p2pWritable = null;
+          p2pSetStatus(`Saved exact file ${p2pRecvMeta.name} (${p2pFormatBytes(p2pRecvBytes)}).`);
+        } else {
+          const blob = new Blob(p2pRecvChunks, { type: p2pRecvMeta.mime || 'application/octet-stream' });
+          safeDownloadBlob(blob, p2pRecvMeta.name || 'shared-file');
+          p2pSetStatus(`Received exact file ${p2pRecvMeta.name} (${p2pFormatBytes(blob.size)}).`);
+        }
+        p2pRecvChunks = [];
+      }
+      return;
+    }
+    if (!p2pCodeVerified || !p2pRecvMeta) return;
+    const chunk = event.data;
+    p2pRecvBytes += chunk.byteLength || 0;
+    if (p2pWritable) {
+      await p2pWritable.write(chunk);
+    } else if (p2pRecvBytes <= 2 * 1024 ** 3) {
+      p2pRecvChunks.push(chunk);
+    } else {
+      p2pSetStatus('Browser RAM fallback reached 2 GB; use Chrome/Edge File System Access for 10 GB+ saves.', true);
+      channel.close();
+      return;
+    }
+    p2pUpdateProgress(p2pRecvBytes, p2pRecvMeta.size);
+  };
+}
+
+function p2pCancelTransfer() {
+  p2pSendAbort = true;
+  p2pCodeVerified = false;
+  p2pPairingCode = '';
+  const codeDisp = document.getElementById('p2pCodeDisplay');
+  if (codeDisp) codeDisp.textContent = '----';
+  if (p2pChannel) { try { p2pChannel.close(); } catch {} p2pChannel = null; }
+  if (p2pPc) { try { p2pPc.close(); } catch {} p2pPc = null; }
+  if (p2pWritable) { try { p2pWritable.abort(); } catch {} p2pWritable = null; }
+  p2pRecvChunks = []; p2pRecvBytes = 0;
+  p2pUpdateProgress(0, 1);
+  p2pSetStatus('Transfer cancelled and reset.');
+}
 /* ============ INIT ============ */
 function init() {
   updateHeader();

@@ -71,5 +71,9 @@ The app keeps guest progress in local storage. On first login, if cloud progress
 
 - MP4-to-MP3 and direct MP4 URL downloads now enforce a 2 GB limit (via `MAX_MEDIA_BYTES` and streamed `Content-Length`/byte-counter checks). Very large files processed entirely in browser RAM may still be limited by device memory.
 
-- Donate for Wellbeing (UPI ID `rajakashyap01@ptyes` with animated QR code area) now displays at the bottom of every page/game for guests, and only inside the Dashboard tab when signed in.
-- Fixed Infinite Clicker so clicking immediately updates the top header coin balance and shop balance on every click.
+- Added 11 interactive stress-relief games under the Stress Relief category (Bubble Wrap, Fidget Cube, Zen Sand, Slime Stretch, Sound Chimes, Calm Cards, Ink Ripples, Sky Lanterns, Color Flow, 5-4-3-2-1 Reset, and Worry Shredder).
+- Fixed broken escaped newlines, ensured real-time header coin updates on every Infinite Clicker tap, and kept UPI/animated QR displayed at the bottom for guests and inside Dashboard for signed-in users.
+
+- Added Direct P2P File Share (WebRTC DataChannel) under Media Tools with 25 GB cap (10 GB+ capable), backpressure control, and File System Access API streaming-to-disk for multi-GB receives.
+
+- Updated Direct P2P File Share (v5) with explicit Sender/Receiver tabs, cryptographically generated 4-digit pairing code gate, exact filename/MIME/byte preservation, and 25 GB ceiling.
