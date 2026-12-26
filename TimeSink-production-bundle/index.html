@@ -479,6 +479,70 @@ footer a:hover{text-decoration:underline}
 #dashboardActions{display:flex;flex-wrap:wrap;gap:10px}
 .dashboard-note{font-size:13px;color:var(--muted,#aaa)}
 \n
+
+/* ============ DONATION CARD & ANIMATED QR ============ */
+.donation-card{
+  display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  background:linear-gradient(135deg,#1a1a2e,#252540);
+  border:1px solid rgba(120,115,245,.35);
+  border-radius:14px;padding:18px 20px;
+}
+.guest-donation-section{
+  max-width:1100px;margin:28px auto 0;padding:0 20px;
+}
+.qr-animated-box{
+  position:relative;width:128px;height:128px;flex:0 0 128px;
+  border-radius:14px;display:flex;align-items:center;justify-content:center;
+  background:#0f0f1e;border:2px solid #7873f5;
+  overflow:hidden;
+  animation:qrGlowPulse 2.4s ease-in-out infinite;
+  box-shadow:0 0 16px rgba(120,115,245,.35);
+}
+.qr-animated-box::before{
+  content:'';position:absolute;left:0;right:0;height:3px;top:0;
+  background:linear-gradient(90deg,transparent,#4ade80,#ff6ec4,transparent);
+  box-shadow:0 0 10px rgba(74,222,128,.85);
+  animation:qrScanLine 2.2s linear infinite;
+  pointer-events:none;
+}
+.qr-animated-box::after{
+  content:'';position:absolute;inset:-2px;border-radius:14px;
+  border:2px solid transparent;
+  background:linear-gradient(120deg,#ff6ec4,#7873f5,#4ade80,#ff6ec4) border-box;
+  -webkit-mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  animation:qrBorderShift 4s linear infinite;
+  pointer-events:none;
+}
+.qr-placeholder-inner{
+  color:#cfd0e8;font-size:12px;text-align:center;padding:10px;line-height:1.35;z-index:1;
+}
+.qr-placeholder-inner .qr-icon{
+  font-size:28px;display:block;margin-bottom:4px;
+  animation:qrIconBounce 2s ease-in-out infinite;
+}
+@keyframes qrGlowPulse{
+  0%,100%{box-shadow:0 0 12px rgba(120,115,245,.35);transform:scale(1);}
+  50%{box-shadow:0 0 24px rgba(255,110,196,.55),0 0 12px rgba(74,222,128,.35);transform:scale(1.03);}
+}
+@keyframes qrScanLine{
+  0%{top:-6px;opacity:.2;}
+  15%{opacity:1;}
+  85%{opacity:1;}
+  100%{top:100%;opacity:.2;}
+}
+@keyframes qrBorderShift{
+  0%{filter:hue-rotate(0deg);}
+  100%{filter:hue-rotate(360deg);}
+}
+@keyframes qrIconBounce{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-3px);}
+}
+@media (prefers-reduced-motion: reduce){
+  .qr-animated-box,.qr-animated-box::before,.qr-animated-box::after,.qr-placeholder-inner .qr-icon{animation:none!important;}
+}
+
 /* ============ MEDIA TOOLS ============ */
 .media-tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:18px;align-items:start}
 .media-tool-card{background:linear-gradient(145deg,#17172a,#202039);border:1px solid #30304a;border-radius:14px;padding:18px;min-width:0}
@@ -646,15 +710,18 @@ footer a:hover{text-decoration:underline}
             <button class="btn danger" onclick="timeSinkSignOut()">Sign out</button>
           </div>
         </div>
-        <div class="stat-card donation-card" style="margin-top:16px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+        <div class="stat-card donation-card" style="margin-top:16px">
           <div style="flex:1;min-width:190px">
             <h3>❤️ Donate for Wellbeing</h3>
             <p class="dashboard-note">Support wellbeing initiatives. Every contribution is voluntary.</p>
             <p style="margin-top:10px"><strong>UPI ID:</strong> <span id="donationUpi">rajakashyap01@ptyes</span></p>
             <button class="btn primary" style="margin-top:10px" onclick="copyDonationUpi()">📋 Copy UPI ID</button>
           </div>
-          <div aria-label="Donation QR code placeholder" style="width:116px;height:116px;flex:0 0 116px;border:1px dashed rgba(255,255,255,.35);border-radius:12px;display:flex;align-items:center;justify-content:center;color:#888;font-size:12px;text-align:center;padding:10px">
-            QR image<br>coming soon
+          <div class="qr-animated-box" aria-label="Donation QR code placeholder">
+            <div class="qr-placeholder-inner">
+              <span class="qr-icon">📱</span>
+              QR image<br>coming soon
+            </div>
           </div>
         </div>
       </div>
@@ -1006,6 +1073,24 @@ footer a:hover{text-decoration:underline}
 </div>
 
 <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+<!-- Guest-only Donation Section (hidden when signed in; shown at bottom of every page/game for guests) -->
+<section id="guestDonationSection" class="guest-donation-section" aria-label="Donate for Wellbeing">
+  <div class="stat-card donation-card">
+    <div style="flex:1;min-width:190px">
+      <h3>❤️ Donate for Wellbeing</h3>
+      <p class="dashboard-note">Support wellbeing initiatives. Every contribution is voluntary.</p>
+      <p style="margin-top:10px"><strong>UPI ID:</strong> <span id="guestDonationUpi">rajakashyap01@ptyes</span></p>
+      <button class="btn primary" style="margin-top:10px" onclick="copyDonationUpi()">📋 Copy UPI ID</button>
+    </div>
+    <div class="qr-animated-box" aria-label="Donation QR code placeholder">
+      <div class="qr-placeholder-inner">
+        <span class="qr-icon">📱</span>
+        QR image<br>coming soon
+      </div>
+    </div>
+  </div>
+</section>
 
 <footer>
   <p>Made with ❤️ for boredom killers everywhere</p>
@@ -2146,8 +2231,9 @@ function clickCoin(e) {
   n.style.top = e.clientY + 'px';
   document.body.appendChild(n);
   setTimeout(() => n.remove(), 1000);
-  save();
+  updateHeader();
   updateClicker();
+  save();
   checkAchievements();
 }
 
@@ -3330,8 +3416,10 @@ function tsRenderDashboard() {
   const signedIn=!!tsCurrentUser;
   const guest=document.getElementById('dashboardGuest');
   const account=document.getElementById('dashboardSignedIn');
+  const guestDonation=document.getElementById('guestDonationSection');
   if(guest) guest.style.display=signedIn?'none':'block';
   if(account) account.style.display=signedIn?'block':'none';
+  if(guestDonation) guestDonation.style.display=signedIn?'none':'block';
   const title=document.getElementById('dashboardTitle');
   if(title) title.textContent=signedIn ? `Welcome back, ${tsCurrentUser.displayName || tsCurrentUser.email || 'Champion'} 👋` : '👤 Your TimeSink Dashboard';
   const identity=document.getElementById('dashboardIdentity');

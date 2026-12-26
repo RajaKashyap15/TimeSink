@@ -70,3 +70,6 @@ The app keeps guest progress in local storage. On first login, if cloud progress
 - The media conversion libraries (jsPDF and lamejs) are loaded from public CDNs, so an internet connection is required for these tools.
 
 - MP4-to-MP3 and direct MP4 URL downloads now enforce a 2 GB limit (via `MAX_MEDIA_BYTES` and streamed `Content-Length`/byte-counter checks). Very large files processed entirely in browser RAM may still be limited by device memory.
+
+- Donate for Wellbeing (UPI ID `rajakashyap01@ptyes` with animated QR code area) now displays at the bottom of every page/game for guests, and only inside the Dashboard tab when signed in.
+- Fixed Infinite Clicker so clicking immediately updates the top header coin balance and shop balance on every click.
